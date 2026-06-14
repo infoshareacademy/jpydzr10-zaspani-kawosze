@@ -4,6 +4,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.core.mail import send_mail
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.cache import never_cache
 
 from members.forms import GymMemberForm
 from members.models import GymMember, PriceItem, ScheduleEntry
@@ -93,6 +94,7 @@ def schedule(request: HttpRequest) -> HttpResponse:
     )
 
 
+@never_cache
 @staff_member_required
 def member_list(request: HttpRequest) -> HttpResponse:
     members = GymMember.objects.all().order_by("surname", "name")
@@ -103,6 +105,7 @@ def member_list(request: HttpRequest) -> HttpResponse:
     )
 
 
+@never_cache
 @staff_member_required
 def member_create(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
@@ -125,6 +128,7 @@ def member_create(request: HttpRequest) -> HttpResponse:
     )
 
 
+@never_cache
 @staff_member_required
 def member_update(request: HttpRequest, member_id: int) -> HttpResponse:
     member = get_object_or_404(GymMember, pk=member_id)
@@ -149,6 +153,7 @@ def member_update(request: HttpRequest, member_id: int) -> HttpResponse:
     )
 
 
+@never_cache
 @staff_member_required
 def member_delete(request: HttpRequest, member_id: int) -> HttpResponse:
     member = get_object_or_404(GymMember, pk=member_id)

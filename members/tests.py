@@ -176,3 +176,70 @@ class WebPageTests(TestCase):
 
         self.assertEqual(200, response.status_code)
         self.assertContains(response, "Lista klubowiczow")
+
+    def test_members_list_is_not_cached_for_staff_user(self):
+        User = get_user_model()
+        user = User.objects.create_user(
+            username="admin",
+            password="testpass123",
+            is_staff=True,
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("members:list"))
+
+        self.assertEqual(200, response.status_code)
+        self.assertIn("no-cache", response["Cache-Control"])
+
+    def test_member_edit_requires_login_after_logout(self):
+        User = get_user_model()
+        user = User.objects.create_user(
+            username="admin",
+            password="testpass123",
+            is_staff=True,
+        )
+        member = GymMember.objects.create(
+            name="Jan",
+            surname="Kowalski",
+            tel_no="123456789",
+            membership_card="M-1",
+        )
+
+        self.client.force_login(user)
+        self.client.logout()
+
+        response = self.client.get(reverse("members:edit", args=[member.id]))
+
+        self.assertEqual(302, response.status_code)
+        self.assertIn("/admin/login/", response["Location"])
+
+    def test_member_edit_post_after_logout_does_not_change_data(self):
+        User = get_user_model()
+        user = User.objects.create_user(
+            username="admin",
+            password="testpass123",
+            is_staff=True,
+        )
+        member = GymMember.objects.create(
+            name="Jan",
+            surname="Kowalski",
+            tel_no="123456789",
+            membership_card="M-1",
+        )
+
+        self.client.force_login(user)
+        self.client.logout()
+
+        response = self.client.post(
+            reverse("members:edit", args=[member.id]),
+            {
+                "name": "Zmienione",
+                "surname": "Nazwisko",
+                "tel_no": "000",
+                "membership_card": "M-1",
+            },
+        )
+
+        member.refresh_from_db()
+        self.assertEqual(302, response.status_code)
+        self.assertEqual("Jan", member.name)
