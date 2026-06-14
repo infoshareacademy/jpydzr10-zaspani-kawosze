@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 
 {% block title %}Strona glowna{% endblock %}
@@ -31,6 +32,27 @@
             <div>
                 <h3>Demo platnosci</h3>
                 <p>Wybor planu prowadzi do bezpiecznej symulacji platnosci.</p>
+            </div>
+        </div>
+
+        <div class="story-section">
+            <div class="story-image-grid">
+                <img src="{% static 'members/images/gym_interior.png' %}" alt="Wnetrze silowni Zaspani Kawosze">
+                <img src="{% static 'members/images/gym_team.png' %}" alt="Ekipa silowni Zaspani Kawosze">
+            </div>
+
+            <div class="story-copy">
+                <p class="eyebrow">Poznaj nasza ekipe</p>
+                <h2>Silownia, w ktorej trening spotyka sie z dobra kawa</h2>
+                <p>
+                    W Zaspanych Kawoszach dbamy o forme i energie. Trenerzy pomagaja dobrac
+                    trening, poprawiaja technike i motywuja do regularnosci, a barisci serwuja
+                    kawe przed albo po cwiczeniach.
+                </p>
+                <p>
+                    Docelowo aplikacja ma wspierac obsluge klubu: od cennika i grafiku, przez
+                    klubowiczow, az po przyszle raporty, mailing i automatyzacje.
+                </p>
             </div>
         </div>
     </div>

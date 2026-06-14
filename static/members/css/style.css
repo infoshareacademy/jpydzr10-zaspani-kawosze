@@ -403,6 +403,48 @@ nav a:hover {
     line-height: 1.6;
 }
 
+.story-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+    gap: 28px;
+    align-items: center;
+    margin-top: 34px;
+    padding-top: 34px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.story-image-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.75fr;
+    gap: 14px;
+}
+
+.story-image-grid img {
+    width: 100%;
+    min-height: 280px;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+}
+
+.story-image-grid img:nth-child(2) {
+    margin-top: 34px;
+}
+
+.story-copy h2 {
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    line-height: 1.08;
+    margin-bottom: 18px;
+}
+
+.story-copy p {
+    color: #f4e6cf;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
 .faq-wrapper,
 .schedule-wrapper {
     text-align: center;
@@ -517,8 +559,14 @@ nav a:hover {
     }
 
     .feature-grid,
-    .faq-grid {
+    .faq-grid,
+    .story-section,
+    .story-image-grid {
         grid-template-columns: 1fr;
+    }
+
+    .story-image-grid img:nth-child(2) {
+        margin-top: 0;
     }
 
     .home-actions .button-link,
