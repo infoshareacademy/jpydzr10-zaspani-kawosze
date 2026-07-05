@@ -1,135 +1,116 @@
-# jpydzr10-zaspani-kawosze
+# Zaspani Kawosze - aplikacja Django
 
-Webowa aplikacja Django dla silowni **Zaspani Kawosze**.
+Projekt aplikacji webowej dla siłowni, przeniesiony z wcześniejszej wersji konsolowej na Django.
 
-Projekt zaczal sie jako aplikacja konsolowa, ale aktualny milestone dotyczy wersji webowej:
+## Zakres aplikacji
 
-- interfejs webowy,
-- konfiguracja bazy SQLite,
-- wczytywanie danych z bazy,
-- panel administratora,
-- przeniesienie funkcji klubowiczow, cennika i grafiku do Django.
+- zarządzanie klubowiczami,
+- dodawanie, edycja i usuwanie klubowiczów,
+- lista klubowiczów,
+- cennik z danych zapisanych w bazie,
+- grafik zajęć z danych zapisanych w bazie,
+- strony FAQ, kontakt i strona główna,
+- panel administratora Django,
+- raport klubowiczów w formacie PDF,
+- import danych startowych z plików JSON i CSV.
 
-Stare pliki konsolowe nadal sa w repozytorium jako material historyczny, ale glownym punktem wejscia jest teraz `manage.py`.
+## Modele danych
 
-## Stack
+W aplikacji `members` znajdują się modele:
 
-- Python
-- Django
-- SQLite
-- HTML/CSS
-- proste pliki CSV/JSON do importu danych
+- `GymMember` - klubowicze,
+- `PriceItem` - pozycje cennika,
+- `ScheduleEntry` - wpisy grafiku według godzin i dni tygodnia.
 
-## Uruchomienie lokalne
+Domyślnie projekt korzysta z bazy SQLite.
 
-1. Aktywuj lub utworz srodowisko wirtualne.
+## Instalacja
 
-   Jesli masz juz `.venv`:
+1. Utwórz i aktywuj środowisko wirtualne.
+2. Zainstaluj zależności:
 
-   ```bash
-   source .venv/bin/activate
-   ```
-
-2. Zainstaluj zaleznosci:
-
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-3. Wykonaj migracje bazy:
-
-   ```bash
-   python manage.py migrate
-   ```
-
-4. Zaimportuj dane demo:
-
-   ```bash
-   python manage.py import_members
-   python manage.py import_price_list --clear
-   python manage.py import_schedule --clear
-   ```
-
-5. Uruchom aplikacje:
-
-   ```bash
-   python manage.py runserver
-   ```
-
-6. Otworz w przegladarce:
-
-   ```txt
-   http://127.0.0.1:8000/
-   ```
-
-## Konto demo administratora
-
-Panel administratora jest dostepny pod adresem:
-
-```txt
-http://127.0.0.1:8000/admin/
+```powershell
+pip install -r requirements.txt
 ```
 
-Na potrzeby prezentacji mozna utworzyc konto demo:
+3. Wykonaj migracje:
 
-```bash
-python manage.py shell -c "from django.contrib.auth import get_user_model; User = get_user_model(); user, created = User.objects.get_or_create(username='Zaspani', defaults={'is_staff': True, 'is_superuser': True}); user.is_staff = True; user.is_superuser = True; user.set_password('Kawosze'); user.save()"
+```powershell
+python manage.py migrate
 ```
 
-Dane demo:
+4. Zaimportuj dane startowe:
 
-```txt
-login: Zaspani
-haslo: Kawosze
+```powershell
+python manage.py import_members
+python manage.py import_price_list --clear
+python manage.py import_schedule --clear
 ```
 
-To konto sluzy tylko do lokalnego demo projektu.
+5. Uruchom serwer:
 
-## Co dziala
-
-- Strona glowna aplikacji.
-- Cennik pobierany z bazy danych.
-- Aktywne i nieaktywne plany taryfowe.
-- Wybor planu z prosta symulacja platnosci.
-- Grafik zajec pobierany z bazy.
-- FAQ z podstawowymi pytaniami i odpowiedziami.
-- Formularz kontaktowy w trybie demo.
-- Lista, dodawanie, edycja i usuwanie klubowiczow dla administratora.
-- Panel administratora Django.
-
-## Platnosci
-
-Platnosci sa obecnie tylko symulacja.
-
-Po kliknieciu `Wybierz plan` aplikacja pokazuje ekran potwierdzenia testowego. Nie ma integracji z prawdziwym operatorem platnosci i nie sa pobierane prawdziwe pieniadze.
-
-## Dane
-
-Pliki uzywane do importu:
-
-- `members.json` - klubowicze,
-- `cennik _zaspani_k.csv` - cennik,
-- `grafik _zaspani_k.csv` - grafik.
-
-## Testy
-
-Uruchomienie testow:
-
-```bash
-python manage.py test
+```powershell
+python manage.py runserver
 ```
 
-Sprawdzenie konfiguracji Django:
+## Główne adresy
 
-```bash
+- `/` - strona główna,
+- `/members/` - lista klubowiczów,
+- `/members/add/` - dodawanie klubowicza,
+- `/cennik/` - cennik,
+- `/grafik/` - grafik,
+- `/faq/` - FAQ,
+- `/kontakt/` - kontakt,
+- `/admin/` - panel administratora.
+
+## Panel administratora
+
+Modele `GymMember`, `PriceItem` i `ScheduleEntry` są zarejestrowane w panelu administratora.
+
+Aby utworzyć konto administratora:
+
+```powershell
+python manage.py createsuperuser
+```
+
+Raport PDF można pobrać z listy klubowiczów w panelu admina:
+
+1. zaznacz wybranych klubowiczów,
+2. wybierz akcję `Pobierz raport wybranych klubowiczow (PDF)`,
+3. kliknij `Wykonaj`.
+
+## Formularz kontaktowy i e-mail
+
+Formularz wysyła wiadomość do aktywnych superuserów, którzy mają uzupełniony adres e-mail. Jeśli taki adres nie istnieje, wiadomość jest wypisywana w konsoli serwera.
+
+Do prawdziwej wysyłki SMTP ustaw zmienne środowiskowe:
+
+```powershell
+$env:EMAIL_HOST="smtp.example.com"
+$env:EMAIL_PORT="587"
+$env:EMAIL_HOST_USER="konto@example.com"
+$env:EMAIL_HOST_PASSWORD="haslo-aplikacji"
+$env:EMAIL_USE_TLS="true"
+$env:DEFAULT_FROM_EMAIL="konto@example.com"
+```
+
+Bez `EMAIL_HOST` projekt używa bezpiecznego backendu konsolowego.
+
+## Testy i sprawdzenie
+
+Podstawowe sprawdzenie projektu:
+
+```powershell
 python manage.py check
 ```
 
-## Co zostaje na kolejny milestone
+Uruchomienie testów:
 
-- logowanie zdarzen,
-- raporty o uzytkownikach,
-- dodatkowa wersja jezykowa,
-- pelne uwierzytelnianie uzytkownikow,
-- prawdziwy mailing,
-- prawdziwe platnosci.
+```powershell
+python -m unittest discover -s tests
+```
+
+## Starsza wersja konsolowa
+
+W repozytorium nadal znajdują się pliki wcześniejszej wersji konsolowej, m.in. `menu.py`, `funkcje.py`, `members_storage.py` i `user.py`. Obecna wersja webowa korzysta z Django, modeli i bazy danych.

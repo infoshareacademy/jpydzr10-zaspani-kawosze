@@ -8,7 +8,7 @@
         <p class="eyebrow">Cennik</p>
         <h1>Wybierz plan dla siebie</h1>
         <p class="lead">
-            Plany ponizej sa pobierane z bazy danych. Nieaktywne pozycje z cennika nie sa wyswietlane uzytkownikowi.
+            Plany poniżej są pobierane z bazy danych. Nieaktywne pozycje nie są wyświetlane.
         </p>
 
         <div class="pricing-container">
@@ -16,12 +16,12 @@
                 <div class="price-card">
                     <span class="status-pill">Aktywny plan</span>
                     <h3>{{ price.display_name }}</h3>
-                    <p class="price">{{ price.price }} zl</p>
+                    <p class="price">{{ price.price }} zł</p>
 
                     <ul>
                         <li>{{ price.visits_description }}</li>
-                        <li>Platnosc: {{ price.payment_method }}</li>
-                        <li>Dostep do silowni zgodnie z grafikiem</li>
+                        <li>Płatność: {{ price.payment_method }}</li>
+                        <li>Dostęp do siłowni zgodnie z grafikiem</li>
                     </ul>
 
                     <a class="button-link" href="{% url 'members:select_plan' price.id %}">
@@ -30,8 +30,8 @@
                 </div>
             {% empty %}
                 <div class="content-card">
-                    <h2>Brak aktywnych planow</h2>
-                    <p>Dodaj pozycje cennika w panelu administratora albo uruchom import z pliku CSV.</p>
+                    <h2>Brak aktywnych planów</h2>
+                    <p>Dodaj pozycje cennika w panelu administratora albo uruchom import CSV.</p>
                 </div>
             {% endfor %}
         </div>

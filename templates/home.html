@@ -1,60 +1,61 @@
 {% extends "base.html" %}
 {% load static %}
 
-
-{% block title %}Strona glowna{% endblock %}
+{% block title %}Strona główna{% endblock %}
 
 {% block content %}
+
 <section class="hero">
-    <div class="home-panel">
-        <p class="eyebrow">Silownia Zaspani Kawosze</p>
-        <h1>Trening, kawa i prosta obsluga klubowiczow</h1>
-        <p class="lead">
-            To webowa wersja aplikacji dla silowni. W jednym miejscu pokazujemy cennik,
-            grafik zajec, kontakt oraz panel do pracy z klubowiczami.
-        </p>
 
-        <div class="home-actions">
-            <a class="button-link" href="{% url 'members:price_list' %}">Zobacz cennik</a>
-            <a class="button-link secondary" href="{% url 'members:schedule' %}">Sprawdz grafik</a>
-            <a class="button-link secondary" href="{% url 'members:list' %}">Panel klubowiczow</a>
-        </div>
+     <div class="hero-content-wrapper">
 
-        <div class="feature-grid">
-            <div>
-                <h3>Dane z bazy</h3>
-                <p>Cennik, grafik i klubowicze dzialaja w Django oraz SQLite.</p>
-            </div>
-            <div>
-                <h3>Panel admina</h3>
-                <p>Administrator moze zarzadzac danymi przez gotowy panel Django.</p>
-            </div>
-            <div>
-                <h3>Demo platnosci</h3>
-                <p>Wybor planu prowadzi do bezpiecznej symulacji platnosci.</p>
-            </div>
-        </div>
+        <div class="team-section">
+            <img src="{% static 'members/images/ekipa_siłowni.png' %}"
+                 alt="Ekipa siłowni">
 
-        <div class="story-section">
-            <div class="story-image-grid">
-                <img src="{% static 'members/images/gym_interior.png' %}" alt="Wnetrze silowni Zaspani Kawosze">
-                <img src="{% static 'members/images/gym_team.png' %}" alt="Ekipa silowni Zaspani Kawosze">
-            </div>
+            <div class="team-text">
+                <h1>Witamy w naszej siłowni</h1>
 
-            <div class="story-copy">
-                <p class="eyebrow">Poznaj nasza ekipe</p>
-                <h2>Silownia, w ktorej trening spotyka sie z dobra kawa</h2>
                 <p>
-                    W Zaspanych Kawoszach dbamy o forme i energie. Trenerzy pomagaja dobrac
-                    trening, poprawiaja technike i motywuja do regularnosci, a barisci serwuja
-                    kawe przed albo po cwiczeniach.
+                    Witamy w naszej siłowni - miejscu, gdzie pasja do dbałości o siebie
+                    spotyka zamiłowanie do kawy.
                 </p>
+
                 <p>
-                    Docelowo aplikacja ma wspierac obsluge klubu: od cennika i grafiku, przez
-                    klubowiczow, az po przyszle raporty, mailing i automatyzacje.
+                    Nazywam się Tomasz i chciałbym przybliżyć Wam to miejsce oraz ludzi,
+                    którzy je ze mną tworzą.
+                </p>
+
+                <p>
+                    O Waszą tężyznę fizyczną, wraz ze mną, zadbają Karolina i Jaro, nasi
+                    trenerzy personalni. To ludzie z pasją, oddani swoim podopiecznym.
+                    Zaplanują, pokierują, poprawią i zmotywują tak, abyście Wy stali się
+                    zdrowsi i sprawniejsi.
+                </p>
+
+                <p>
+                    W niedalekiej przyszłości planujemy do pomocy również zaprząc AI -
+                    narzędzie, które ma pomóc jeszcze bardziej udoskonalić Wasz trening.
+                </p>
+
+                <p>
+                    Nasi bariści Ewelina i Mikołaj z kolei zaserwują Wam solidną i pyszną
+                    dawkę energii. Dzięki nim każdy trening przyjdzie Wam z łatwością.
+                    Chyba że chcecie się u nas po prostu spotkać i napić pysznego napoju -
+                    również serdecznie zapraszamy. Kto wie, może potem najdzie Was chęć
+                    na trening?
                 </p>
             </div>
+        </div>
+
+        <div class="gallery">
+            <img src="{% static 'members/images/siłownia_strona1.png' %}"
+                 alt="Wnętrze siłowni">
         </div>
     </div>
+
 </section>
+
 {% endblock %}
+
+

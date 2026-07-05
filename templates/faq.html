@@ -6,14 +6,13 @@
 <section class="hero">
     <div class="faq-wrapper">
         <p class="eyebrow">FAQ</p>
-        <h1>Najczestsze pytania</h1>
-        <p class="lead">Zebrane odpowiedzi na pytania o karnety, platnosci, lokalizacje i zajecia.</p>
+        <h1>Najczęstsze pytania</h1>
+        <p class="lead">Odpowiedzi na pytania o karnety, płatności, lokalizację i zajęcia.</p>
 
         {% if faq_sections %}
             {% for section in faq_sections %}
                 <div class="faq-section">
                     <h2>{{ section.title }}</h2>
-
                     <div class="faq-grid">
                         {% for item in section.items %}
                             <article class="faq-card">
@@ -26,7 +25,7 @@
             {% endfor %}
         {% else %}
             <div class="content-card">
-                <p>Brak pytan FAQ do wyswietlenia.</p>
+                <p>Brak pytań FAQ do wyświetlenia.</p>
             </div>
         {% endif %}
     </div>

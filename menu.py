@@ -1,13 +1,23 @@
-from funkcje import show_workout_schedule, show_membership, show_faq, show_contact, add_member, show_members, remove_member, change_member
+from funkcje import show_workout_schedule, show_membership, show_faq, show_contact
+
 
 MENU_OPTIONS = {
     1: {
-        "name": "Grafik",
+        "name": "Zajęcia",
         "function": show_workout_schedule,
     },
     2: {
-        "name": "Cennik",
-        "function": show_membership,
+        1: {
+            "name": "Karnety",
+            "function": show_membership,
+        },
+        2: {
+            "name": "Pakiety dla firm",
+            "function": show_workout_schedule,
+        },
+        3: {
+            "name": "Powrót",
+        },
     },
     3: {
         "name": "FAQ",
@@ -18,58 +28,39 @@ MENU_OPTIONS = {
         "function": show_contact,
     },
     5: {
-        1: {
-            "name": "Dodaj użytkownika",
-            "function": add_member,
-        },
-        2: {
-            "name": "Usuń użytkownika",
-            "function": remove_member,
-        },
-        3: {
-            "name": "Edytuj użytkownika",
-            "function": change_member,
-        },
-        4: {
-            "name": "Wyświetl naszych klubowiczów",
-            "function": show_members,
-        },
-        0: {
-            "name": "Powrót",
-        },
+        "name": "Grafik",
+        "function": show_workout_schedule,
     },
     6: {
+        "name": "Loguje się",
+        "function": show_workout_schedule,
+    },
+    7: {
         "name": "Wyjście",
     },
 }
 
-def print_separator(char="—", length=40):
-    """Pomocnicza funkcja do rysowania linii oddzielających sekcje."""
-    print(char * length)
 
 def display_menu(menu_options):
-    print_separator("=")
     for key, value in menu_options.items():
         if "name" in value:
             print(f"{key}. {value['name']}")
         else:
-            print(f"{key}. Klubowicze")
+            print(f"{key}. Cennik")
             for subkey, submenu_option in value.items():
                 print(f"    {subkey}. {submenu_option['name']}")
-    print_separator("=")
+
 
 def get_menu_choice():
     try:
-        return int(input("Wybierz numer z listy: "))
+        return int(input("Wybierz numer z listy: \n"))
     except ValueError:
-        print("\n[!] Błąd: Wprowadź liczbę z zakresu menu.")
+        print("Wprowadź liczbę z zakresu 1-7")
         return None
 
+
 def main():
-    print_separator("#")
-    print("        SIŁOWNIA ZASPANI")
-    print_separator("#")
-    
+    print("SIŁOWNIA ZASPANI")
     current_menu = MENU_OPTIONS
 
     while True:
@@ -80,34 +71,27 @@ def main():
             continue
 
         if menu_choice not in current_menu:
-            print("\n[!] Podany numer nie znajduje się na liście.\n")
+            print("Podany numer nie znajduje się na liście, proszę podać poprawny numer \n")
             continue
 
         selected_option = current_menu[menu_choice]
-
-        if selected_option.get("name") == "Wyjście":
-            break
-
-        if selected_option.get("name") == "Powrót":
-            current_menu = MENU_OPTIONS
-            continue
 
         if "name" not in selected_option:
             current_menu = selected_option
             continue
 
-        if "function" in selected_option:
-            print("\n") # Odstęp przed treścią funkcji
-            selected_option["function"]()
-            print("\n") # Odstęp po treści funkcji
-            
-            current_menu = {
-                0: {"name": "Powrót"}
-            }
+        if selected_option["name"] == "Powrót":
+            current_menu = MENU_OPTIONS
+            continue
 
-    print_separator("-")
-    print("Kończymy na dziś. Do zobaczenia na treningu!")
-    print_separator("-")
+        if selected_option["name"] == "Wyjście":
+            break
+
+        if "function" in selected_option:
+            selected_option["function"]()
+
+    print("Kończymy na dziś")
+
 
 if __name__ == "__main__":
     main()
