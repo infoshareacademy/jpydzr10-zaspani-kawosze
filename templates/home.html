@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load i18n %}
 
 {% block title %}Strona główna{% endblock %}
 
@@ -16,13 +17,13 @@
 
         <div class="team-section">
             <img src="{% static 'members/images/ekipa_siłowni.png' %}"
-               alt="ekipa_siłowni.png">
+               alt="Ekipa siłowni">
 
-        <div class="team-text">
-    <h2>Poznaj naszą ekipę</h2>
+            <div class="team-text">
+                <h2>Poznaj naszą ekipę</h2>
 
-    <p>
-        CZEŚĆ!
+                <p>
+                    CZEŚĆ!
 
 Witajcie w naszej siłowni – miejscu gdzie pasja do dbałości o siebie spotyka zamiłowanie do kawy.
 
@@ -40,13 +41,12 @@ Dzięki nim każdy trening przyjdzie Wam z łatwością. Chyba że chcecie się 
 
  a kto wie może potem najdzie Was chęć na trening?
         
-    </p>
-</div>
+                </p>
+            </div>
+        </div>
 
      </div>
 
 </section>
 
 {% endblock %}
-
-

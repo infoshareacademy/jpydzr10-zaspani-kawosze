@@ -1,0 +1,84 @@
+# English translations for Zaspani Kawosze Gym.
+# Copyright (C) 2026
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Zaspani Kawosze 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-11 00:00+0200\n"
+"Language-Team: English\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: gym_web/settings.py:88
+msgid "Polski"
+msgstr ""
+
+#: gym_web/settings.py:89
+msgid "English"
+msgstr ""
+
+# Models
+#~ msgid "User"
+#~ msgstr "User"
+
+#~ msgid "Membership card number"
+#~ msgstr "Membership card number"
+
+#~ msgid "Membership plan"
+#~ msgstr "Membership plan"
+
+#~ msgid "Purchase date"
+#~ msgstr "Purchase date"
+
+#~ msgid "Expiration date"
+#~ msgstr "Expiration date"
+
+#~ msgid "Entry type"
+#~ msgstr "Entry type"
+
+#~ msgid "Membership period"
+#~ msgstr "Membership period"
+
+#~ msgid "Price"
+#~ msgstr "Price"
+
+#~ msgid "Payment method"
+#~ msgstr "Payment method"
+
+#~ msgid "Active plan"
+#~ msgstr "Active plan"
+
+#~ msgid "1 month"
+#~ msgstr "1 month"
+
+#~ msgid "3 months"
+#~ msgstr "3 months"
+
+#~ msgid "6 months"
+#~ msgstr "6 months"
+
+#~ msgid "Time"
+#~ msgstr "Time"
+
+#~ msgid "Monday"
+#~ msgstr "Monday"
+
+#~ msgid "Tuesday"
+#~ msgstr "Tuesday"
+
+#~ msgid "Wednesday"
+#~ msgstr "Wednesday"
+
+#~ msgid "Thursday"
+#~ msgstr "Thursday"
+
+#~ msgid "Friday"
+#~ msgstr "Friday"
+
+#~ msgid "Saturday"
+#~ msgstr "Saturday"
+
+#~ msgid "Sunday"
+#~ msgstr "Sunday"

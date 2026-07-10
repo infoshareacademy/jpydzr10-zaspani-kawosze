@@ -1,5 +1,4 @@
 from django.conf import settings
-from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import user_passes_test
 from django.contrib.auth.forms import AuthenticationForm
@@ -7,6 +6,8 @@ from django.db import IntegrityError
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
+from pip._internal import req
 
 from members.forms import GymMemberForm, MemberRegistrationForm
 from members.models import GymMember, PriceItem, ScheduleEntry
@@ -238,3 +239,7 @@ def _read_text_lines(file_path):
         for line in file_path.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
+
+def index(request):
+    message = _()
+    return render(request, "core/home.html", {"message": message})
