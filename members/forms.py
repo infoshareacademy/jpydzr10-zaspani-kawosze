@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from django.utils.translation import gettext_lazy as _
 
 from members.models import GymMember
 
@@ -26,9 +27,9 @@ class AccountDetailsForm(forms.ModelForm):
         }
 
 class ContactForm(forms.Form):
-    name = forms.CharField(label="Imię i nazwisko", max_length=100)
-    email = forms.EmailField(label="Adres e-mail")
-    message = forms.CharField(label="Wiadomość", widget=forms.Textarea)
+    name = forms.CharField(label=_("Imię i nazwisko"), max_length=100)
+    email = forms.EmailField(label=_("Adres e-mail"))
+    message = forms.CharField(label=_("Wiadomość"), widget=forms.Textarea)
 
 
 class MemberRegistrationForm(UserCreationForm):

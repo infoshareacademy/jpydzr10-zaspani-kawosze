@@ -12,6 +12,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
+from django.utils.translation import get_language
 from django.views.decorators.cache import never_cache
 
 from members.forms import (
@@ -150,7 +151,9 @@ def admin_login_or_register(request: HttpRequest) -> HttpResponse:
 
 
 def faq(request: HttpRequest) -> HttpResponse:
-    faq_path = settings.BASE_DIR / "Faq.txt"
+    language_code = (get_language() or settings.LANGUAGE_CODE).split("-")[0]
+    localized_faq_path = settings.BASE_DIR / f"Faq.{language_code}.txt"
+    faq_path = localized_faq_path if localized_faq_path.exists() else settings.BASE_DIR / "Faq.txt"
     questions = _read_text_lines(faq_path)
     faq_sections = _build_faq_sections(questions)
 

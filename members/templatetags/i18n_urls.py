@@ -2,6 +2,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 from django import template
 from django.conf import settings
+from django.utils.translation import gettext as _
 
 
 register = template.Library()
@@ -27,3 +28,17 @@ def language_path(current_path, language_code):
         translated_path = translated_path.rstrip("/") + "/"
 
     return urlunsplit(("", "", translated_path, query, split_url.fragment))
+
+
+@register.filter
+def translate_schedule_value(value):
+    schedule_value = (value or "").strip()
+    translations = {
+        "Sala treningowa": _("Sala treningowa"),
+        "fitness": _("fitness"),
+        "kawa": _("kawa"),
+        "streching": _("streching"),
+        "yoga": _("yoga"),
+        "zdrowy kręgosłup": _("zdrowy kręgosłup"),
+    }
+    return translations.get(schedule_value, value)

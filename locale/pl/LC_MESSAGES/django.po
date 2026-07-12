@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zaspani Kawosze 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-12 17:24+0200\n"
+"POT-Creation-Date: 2026-07-12 20:00+0200\n"
 "Language-Team: Polish\n"
 "Language: pl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -17,6 +17,18 @@ msgstr ""
 
 #: gym_web/settings.py:91
 msgid "English"
+msgstr ""
+
+#: members/forms.py:30
+msgid "Imię i nazwisko"
+msgstr ""
+
+#: members/forms.py:31
+msgid "Adres e-mail"
+msgstr ""
+
+#: members/forms.py:32
+msgid "Wiadomość"
 msgstr ""
 
 #: members/management/commands/import_members.py:19
@@ -82,6 +94,66 @@ msgstr ""
 msgid "karta podarunkowa"
 msgstr ""
 
+#: members/templatetags/i18n_urls.py:37
+msgid "Sala treningowa"
+msgstr ""
+
+#: members/templatetags/i18n_urls.py:38
+msgid "fitness"
+msgstr ""
+
+#: members/templatetags/i18n_urls.py:39
+msgid "kawa"
+msgstr ""
+
+#: members/templatetags/i18n_urls.py:40
+msgid "streching"
+msgstr ""
+
+#: members/templatetags/i18n_urls.py:41
+msgid "yoga"
+msgstr ""
+
+#: members/templatetags/i18n_urls.py:42
+msgid "zdrowy kręgosłup"
+msgstr ""
+
+#: templates/admin/login.html:20
+msgid "Rejestracja"
+msgstr ""
+
+#: templates/admin/login.html:20 templates/base.html:86
+msgid "Logowanie"
+msgstr ""
+
+#: templates/admin/login.html:23
+msgid "Utwórz konto klubowicza."
+msgstr ""
+
+#: templates/admin/login.html:25
+msgid "Zaloguj się do swojego konta."
+msgstr ""
+
+#: templates/admin/login.html:47
+msgid "Zarejestruj się"
+msgstr ""
+
+#: templates/admin/login.html:47
+msgid "Zaloguj się"
+msgstr ""
+
+#: templates/admin/login.html:52
+msgid "masz konto? Zaloguj się"
+msgstr ""
+
+#: templates/admin/login.html:54
+msgid "zarejestruj się"
+msgstr ""
+
+#: templates/admin/login.html:57
+msgid "powrót do strony głównej"
+msgstr ""
+
 #: templates/base.html:27
 msgid "Home"
 msgstr ""
@@ -90,7 +162,7 @@ msgstr ""
 msgid "Cennik"
 msgstr ""
 
-#: templates/base.html:29 templates/schedule.html:9
+#: templates/base.html:29 templates/schedule.html:10
 msgid "Grafik"
 msgstr ""
 
@@ -136,10 +208,6 @@ msgstr ""
 msgid "Wyloguj"
 msgstr ""
 
-#: templates/base.html:86
-msgid "Logowanie"
-msgstr ""
-
 #: templates/contact.html:27
 msgid "Godziny otwarcia"
 msgstr ""
@@ -148,11 +216,11 @@ msgstr ""
 msgid "Poniedziałek-Piątek"
 msgstr ""
 
-#: templates/contact.html:31 templates/schedule.html:23
+#: templates/contact.html:31 templates/schedule.html:24
 msgid "Sobota"
 msgstr ""
 
-#: templates/contact.html:32 templates/schedule.html:24
+#: templates/contact.html:32 templates/schedule.html:25
 msgid "Niedziela"
 msgstr ""
 
@@ -270,39 +338,39 @@ msgstr ""
 msgid "Dodaj pozycje cennika w panelu administratora albo uruchom import CSV."
 msgstr ""
 
-#: templates/schedule.html:10
+#: templates/schedule.html:11
 msgid "Zajęcia i dostępność sali"
 msgstr ""
 
-#: templates/schedule.html:17
+#: templates/schedule.html:18
 msgid "Godzina"
 msgstr ""
 
-#: templates/schedule.html:18
+#: templates/schedule.html:19
 msgid "Poniedziałek"
 msgstr ""
 
-#: templates/schedule.html:19
+#: templates/schedule.html:20
 msgid "Wtorek"
 msgstr ""
 
-#: templates/schedule.html:20
+#: templates/schedule.html:21
 msgid "Środa"
 msgstr ""
 
-#: templates/schedule.html:21
+#: templates/schedule.html:22
 msgid "Czwartek"
 msgstr ""
 
-#: templates/schedule.html:22
+#: templates/schedule.html:23
 msgid "Piątek"
 msgstr ""
 
-#: templates/schedule.html:45
+#: templates/schedule.html:46
 msgid "Brak danych grafiku do wyświetlenia."
 msgstr ""
 
-#: templates/schedule.html:46
+#: templates/schedule.html:47
 msgid "Uruchom import grafiku albo dodaj wpisy w panelu administratora."
 msgstr ""
 

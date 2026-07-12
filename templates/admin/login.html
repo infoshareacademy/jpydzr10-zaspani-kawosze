@@ -17,12 +17,12 @@
 
             <div class="auth-heading">
                 <span class="auth-brand">Siłownia Zaspani</span>
-                <h1>{% if is_register %}Rejestracja{% else %}Logowanie{% endif %}</h1>
+                <h1>{% if is_register %}{%translate "Rejestracja"%}{% else %}{%translate "Logowanie"%}{% endif %}</h1>
                 <p>
                     {% if is_register %}
-                        Utwórz konto klubowicza.
+                    {%translate "Utwórz konto klubowicza."%}
                     {% else %}
-                        Zaloguj się do swojego konta.
+                    {%translate "Zaloguj się do swojego konta."%}
                     {% endif %}
                 </p>
             </div>
@@ -44,17 +44,17 @@
             {% endfor %}
 
             <button type="submit">
-                {% if is_register %}Zarejestruj się{% else %}Zaloguj się{% endif %}
+                {% if is_register %}{%translate "Zarejestruj się"%}{% else %}{%translate "Zaloguj się"%}{% endif %}
             </button>
 
             <div class="auth-links">
                 {% if is_register %}
-                    <a href="/admin/login/?next={{ next }}">masz konto? zaloguj się</a>
+                    <a href="/admin/login/?next={{ next }}">{%translate "masz konto? Zaloguj się"%}</a>
                 {% else %}
-                    <a href="/admin/login/?register=1&next={{ next }}">zarejestruj się</a>
+                    <a href="/admin/login/?register=1&next={{ next }}">{%translate "zarejestruj się"%}</a>
                 {% endif %}
 
-                <a href="{% url 'members:home' %}">powrót do strony głównej</a>
+                <a href="{% url 'members:home' %}">{%translate "powrót do strony głównej"%}</a>
             </div>
         </form>
     </section>

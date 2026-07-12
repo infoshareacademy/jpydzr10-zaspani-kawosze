@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% load i18n_urls %}
 
 {% block title %}Grafik{% endblock %}
 
@@ -28,13 +29,13 @@
                         {% for entry in entries %}
                             <tr>
                                 <td>{{ entry.time_range }}</td>
-                                <td>{{ entry.monday }}</td>
-                                <td>{{ entry.tuesday }}</td>
-                                <td>{{ entry.wednesday }}</td>
-                                <td>{{ entry.thursday }}</td>
-                                <td>{{ entry.friday }}</td>
-                                <td>{{ entry.saturday }}</td>
-                                <td>{{ entry.sunday }}</td>
+                                <td>{{ entry.monday|translate_schedule_value }}</td>
+                                <td>{{ entry.tuesday|translate_schedule_value }}</td>
+                                <td>{{ entry.wednesday|translate_schedule_value }}</td>
+                                <td>{{ entry.thursday|translate_schedule_value }}</td>
+                                <td>{{ entry.friday|translate_schedule_value }}</td>
+                                <td>{{ entry.saturday|translate_schedule_value }}</td>
+                                <td>{{ entry.sunday|translate_schedule_value }}</td>
                             </tr>
                         {% endfor %}
                     </tbody>
