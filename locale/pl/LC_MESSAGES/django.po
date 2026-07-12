@@ -1,0 +1,368 @@
+# Polish translations for Zaspani Kawosze Gym.
+# Copyright (C) 2026
+# This file is distributed under the same license as the package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Zaspani Kawosze 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-12 17:24+0200\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: gym_web/settings.py:90
+msgid "Polski"
+msgstr ""
+
+#: gym_web/settings.py:91
+msgid "English"
+msgstr ""
+
+#: members/management/commands/import_members.py:19
+msgid "Importuje klubowiczow z lokalnego pliku members.json do bazy Django."
+msgstr ""
+
+#: members/management/commands/import_members.py:25
+msgid "Sciezka do pliku JSON z klubowiczami."
+msgstr ""
+
+#: members/management/commands/import_members.py:35
+#, python-format
+msgid "Nie znaleziono pliku: %(file_path)s"
+msgstr ""
+
+#: members/management/commands/import_members.py:37
+#, python-format
+msgid "Niepoprawny JSON w pliku: %(file_path)s"
+msgstr ""
+
+#: members/management/commands/import_members.py:47
+msgid "Pominieto rekord bez numeru karty."
+msgstr ""
+
+#: members/management/commands/import_members.py:70
+#, python-format
+msgid ""
+"Import zakonczony. Dodano: %(created_count)s, zaktualizowano: "
+"%(updated_count)s."
+msgstr ""
+
+#: members/models.py:97
+#, python-format
+msgid "Karnet na %(duration)s"
+msgstr ""
+
+#: members/models.py:101
+#, python-format
+msgid "Okres ważności: %(duration)s"
+msgstr ""
+
+#: members/models.py:106
+msgid "1 miesiąc"
+msgstr ""
+
+#: members/models.py:107
+msgid "3 miesiące"
+msgstr ""
+
+#: members/models.py:108
+msgid "6 miesięcy"
+msgstr ""
+
+#: members/models.py:116 members/models.py:117
+msgid "gotówka"
+msgstr ""
+
+#: members/models.py:118
+msgid "karta/blik"
+msgstr ""
+
+#: members/models.py:119
+msgid "karta podarunkowa"
+msgstr ""
+
+#: templates/base.html:27
+msgid "Home"
+msgstr ""
+
+#: templates/base.html:28 templates/price_list.html:9
+msgid "Cennik"
+msgstr ""
+
+#: templates/base.html:29 templates/schedule.html:9
+msgid "Grafik"
+msgstr ""
+
+#: templates/base.html:31 templates/contact.html:11
+msgid "Kontakt"
+msgstr ""
+
+#: templates/base.html:33
+msgid "Klubowicze"
+msgstr ""
+
+#: templates/base.html:62
+msgid "Administracja Django"
+msgstr ""
+
+#: templates/base.html:67
+msgid "Zalogowany"
+msgstr ""
+
+#: templates/base.html:70
+#, fuzzy
+#| msgid "Active plan"
+msgid "Aktywny do"
+msgstr "Aktywny plan"
+
+#: templates/base.html:73
+msgid "Nieaktywny"
+msgstr ""
+
+#: templates/base.html:77
+msgid "Moje konto"
+msgstr ""
+
+#: templates/base.html:80
+msgid "Dane konta"
+msgstr ""
+
+#: templates/base.html:81
+msgid "Zmiana hasła"
+msgstr ""
+
+#: templates/base.html:82
+msgid "Wyloguj"
+msgstr ""
+
+#: templates/base.html:86
+msgid "Logowanie"
+msgstr ""
+
+#: templates/contact.html:27
+msgid "Godziny otwarcia"
+msgstr ""
+
+#: templates/contact.html:30
+msgid "Poniedziałek-Piątek"
+msgstr ""
+
+#: templates/contact.html:31 templates/schedule.html:23
+msgid "Sobota"
+msgstr ""
+
+#: templates/contact.html:32 templates/schedule.html:24
+msgid "Niedziela"
+msgstr ""
+
+#: templates/contact.html:38
+msgid "Lub skontaktuj się z nami mailowo"
+msgstr ""
+
+#: templates/contact.html:60
+msgid "Wyślij"
+msgstr ""
+
+#: templates/faq.html:10
+msgid "Najczęstsze pytania"
+msgstr ""
+
+#: templates/faq.html:11
+msgid "Odpowiedzi na pytania o karnety, płatności, lokalizację i zajęcia."
+msgstr ""
+
+#: templates/faq.html:29
+msgid "Brak pytań FAQ do wyświetlenia."
+msgstr ""
+
+#: templates/home.html:18
+msgid "Witamy w naszej siłowni"
+msgstr ""
+
+#: templates/home.html:21
+msgid ""
+"Witamy w naszej siłowni - miejscu, gdzie pasja do dbałości o siebie spotyka "
+"zamiłowanie do kawy."
+msgstr ""
+
+#: templates/home.html:28
+msgid ""
+"Nazywam się Tomasz i chciałbym przybliżyć Wam to miejsce oraz ludzi, którzy "
+"je ze mną tworzą."
+msgstr ""
+
+#: templates/home.html:35
+msgid ""
+"O Waszą tężyznę fizyczną, wraz ze mną, zadbają Karolina i Jaro, nasi "
+"trenerzy personalni. To ludzie z pasją, oddani swoim podopiecznym. "
+"Zaplanują, pokierują, poprawią i zmotywują tak, abyście Wy stali się zdrowsi "
+"i sprawniejsi."
+msgstr ""
+
+#: templates/home.html:44
+msgid ""
+"W niedalekiej przyszłości planujemy do pomocy również zaprząc AI - "
+"narzędzie, które ma pomóc jeszcze bardziej udoskonalić Wasz trening."
+msgstr ""
+
+#: templates/home.html:51
+msgid ""
+"Nasi bariści Ewelina i Mikołaj z kolei zaserwują Wam solidną i pyszną dawkę "
+"energii. Dzięki nim każdy trening przyjdzie Wam z łatwością. Chyba że "
+"chcecie się u nas po prostu spotkać i napić pysznego napoju - również "
+"serdecznie zapraszamy. Kto wie, może potem najdzie Was chęć na trening?"
+msgstr ""
+
+#: templates/payment_simulation.html:10
+msgid "Potwierdź wybór planu"
+msgstr ""
+
+#: templates/payment_simulation.html:18
+msgid "Okres karnetu"
+msgstr ""
+
+#: templates/payment_simulation.html:19
+msgid "Cena"
+msgstr ""
+
+#: templates/payment_simulation.html:20
+msgid "Metoda płatności"
+msgstr ""
+
+#: templates/payment_simulation.html:25
+msgid "Potwierdź płatność testową"
+msgstr ""
+
+#: templates/payment_simulation.html:28
+msgid "Wróć do cennika"
+msgstr ""
+
+#: templates/price_list.html:10
+msgid "Wybierz plan dla siebie"
+msgstr ""
+
+#: templates/price_list.html:15
+#, fuzzy
+#| msgid "Active plan"
+msgid "Aktywny plan"
+msgstr "Aktywny plan"
+
+#: templates/price_list.html:21
+msgid "Płatność"
+msgstr ""
+
+#: templates/price_list.html:22
+msgid "Dostęp do siłowni zgodnie z grafikiem"
+msgstr ""
+
+#: templates/price_list.html:26
+#, fuzzy
+#| msgid "Active plan"
+msgid "Wybierz plan"
+msgstr "Aktywny plan"
+
+#: templates/price_list.html:31
+msgid "Brak aktywnych planów"
+msgstr ""
+
+#: templates/price_list.html:32
+msgid "Dodaj pozycje cennika w panelu administratora albo uruchom import CSV."
+msgstr ""
+
+#: templates/schedule.html:10
+msgid "Zajęcia i dostępność sali"
+msgstr ""
+
+#: templates/schedule.html:17
+msgid "Godzina"
+msgstr ""
+
+#: templates/schedule.html:18
+msgid "Poniedziałek"
+msgstr ""
+
+#: templates/schedule.html:19
+msgid "Wtorek"
+msgstr ""
+
+#: templates/schedule.html:20
+msgid "Środa"
+msgstr ""
+
+#: templates/schedule.html:21
+msgid "Czwartek"
+msgstr ""
+
+#: templates/schedule.html:22
+msgid "Piątek"
+msgstr ""
+
+#: templates/schedule.html:45
+msgid "Brak danych grafiku do wyświetlenia."
+msgstr ""
+
+#: templates/schedule.html:46
+msgid "Uruchom import grafiku albo dodaj wpisy w panelu administratora."
+msgstr ""
+
+# Models
+#~ msgid "User"
+#~ msgstr "Użytkownik"
+
+#~ msgid "Membership card number"
+#~ msgstr "Numer karty"
+
+#~ msgid "Membership plan"
+#~ msgstr "Zakupiony karnet"
+
+#~ msgid "Purchase date"
+#~ msgstr "Data zakupu karnetu"
+
+#~ msgid "Expiration date"
+#~ msgstr "Data wygaśnięcia karnetu"
+
+#~ msgid "Entry type"
+#~ msgstr "Rodzaj wejścia"
+
+#~ msgid "Membership period"
+#~ msgstr "Okres karnetu"
+
+#~ msgid "Price"
+#~ msgstr "Cena"
+
+#~ msgid "Payment method"
+#~ msgstr "Sposób płatności"
+
+#~ msgid "1 month"
+#~ msgstr "1 miesiąc"
+
+#~ msgid "3 months"
+#~ msgstr "3 miesiące"
+
+#~ msgid "6 months"
+#~ msgstr "6 miesięcy"
+
+#~ msgid "Time"
+#~ msgstr "Godzina"
+
+#~ msgid "Monday"
+#~ msgstr "Poniedziałek"
+
+#~ msgid "Tuesday"
+#~ msgstr "Wtorek"
+
+#~ msgid "Wednesday"
+#~ msgstr "Środa"
+
+#~ msgid "Thursday"
+#~ msgstr "Czwartek"
+
+#~ msgid "Friday"
+#~ msgstr "Piątek"
+
+#~ msgid "Saturday"
+#~ msgstr "Sobota"
+
+#~ msgid "Sunday"
+#~ msgstr "Niedziela"

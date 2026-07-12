@@ -259,7 +259,25 @@ def select_plan(request: HttpRequest, price_id: int) -> HttpResponse:
 
 
 def schedule(request: HttpRequest) -> HttpResponse:
-    entries = ScheduleEntry.objects.all()
+    entries = []
+    seen_entries = set()
+
+    for entry in ScheduleEntry.objects.all():
+        entry_key = (
+            entry.time_range,
+            entry.monday,
+            entry.tuesday,
+            entry.wednesday,
+            entry.thursday,
+            entry.friday,
+            entry.saturday,
+            entry.sunday,
+        )
+        if entry_key in seen_entries:
+            continue
+
+        seen_entries.add(entry_key)
+        entries.append(entry)
 
     return render(
         request,

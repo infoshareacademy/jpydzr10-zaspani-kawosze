@@ -1,37 +1,35 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}Cennik{% endblock %}
 
 {% block content %}
 <section class="hero">
     <div class="pricing-wrapper">
-        <p class="eyebrow">Cennik</p>
-        <h1>Wybierz plan dla siebie</h1>
-        <p class="lead">
-            Plany poniżej są pobierane z bazy danych. Nieaktywne pozycje nie są wyświetlane.
-        </p>
+        <p class="eyebrow">{% translate "Cennik" %}</p>
+        <h1>{% translate "Wybierz plan dla siebie" %}</h1>
 
         <div class="pricing-container">
             {% for price in prices %}
                 <div class="price-card">
-                    <span class="status-pill">Aktywny plan</span>
+                    <span class="status-pill">{% translate "Aktywny plan" %}</span>
                     <h3>{{ price.display_name }}</h3>
                     <p class="price">{{ price.price }} zł</p>
 
                     <ul>
                         <li>{{ price.visits_description }}</li>
-                        <li>Płatność: {{ price.payment_method }}</li>
-                        <li>Dostęp do siłowni zgodnie z grafikiem</li>
+                        <li>{% translate "Płatność" %}: {{ price.translated_payment_method }}</li>
+                        <li>{% translate "Dostęp do siłowni zgodnie z grafikiem" %}</li>
                     </ul>
 
                     <a class="button-link" href="{% url 'members:select_plan' price.id %}">
-                        Wybierz plan
+                        {% translate "Wybierz plan" %}
                     </a>
                 </div>
             {% empty %}
                 <div class="content-card">
-                    <h2>Brak aktywnych planów</h2>
-                    <p>Dodaj pozycje cennika w panelu administratora albo uruchom import CSV.</p>
+                    <h2>{% translate "Brak aktywnych planów" %}</h2>
+                    <p>{% translate "Dodaj pozycje cennika w panelu administratora albo uruchom import CSV." %}</p>
                 </div>
             {% endfor %}
         </div>

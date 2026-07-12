@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}FAQ{% endblock %}
 
@@ -6,8 +7,8 @@
 <section class="hero">
     <div class="faq-wrapper">
         <p class="eyebrow">FAQ</p>
-        <h1>Najczęstsze pytania</h1>
-        <p class="lead">Odpowiedzi na pytania o karnety, płatności, lokalizację i zajęcia.</p>
+        <h1>{% translate "Najczęstsze pytania" %}</h1>
+        <p class="lead">{% translate "Odpowiedzi na pytania o karnety, płatności, lokalizację i zajęcia." %}</p>
 
         {% if faq_sections %}
             {% for section in faq_sections %}
@@ -25,7 +26,7 @@
             {% endfor %}
         {% else %}
             <div class="content-card">
-                <p>Brak pytań FAQ do wyświetlenia.</p>
+                <p>{% translate "Brak pytań FAQ do wyświetlenia." %}</p>
             </div>
         {% endif %}
     </div>

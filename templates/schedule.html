@@ -1,27 +1,27 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}Grafik{% endblock %}
 
 {% block content %}
 <section class="hero">
     <div class="schedule-wrapper">
-        <p class="eyebrow">Grafik</p>
-        <h1>Zajęcia i dostępność sali</h1>
-        <p class="lead">Dane grafiku są pobierane z bazy po imporcie pliku CSV.</p>
+        <p class="eyebrow">{% translate "Grafik" %}</p>
+        <h1>{% translate "Zajęcia i dostępność sali" %}</h1>
 
         {% if entries %}
             <div class="table-card">
                 <table class="schedule-table">
                     <thead>
                         <tr>
-                            <th>Godzina</th>
-                            <th>Poniedziałek</th>
-                            <th>Wtorek</th>
-                            <th>Środa</th>
-                            <th>Czwartek</th>
-                            <th>Piątek</th>
-                            <th>Sobota</th>
-                            <th>Niedziela</th>
+                            <th>{% translate "Godzina" %}</th>
+                            <th>{% translate "Poniedziałek" %}</th>
+                            <th>{% translate "Wtorek" %}</th>
+                            <th>{% translate "Środa" %}</th>
+                            <th>{% translate "Czwartek" %}</th>
+                            <th>{% translate "Piątek" %}</th>
+                            <th>{% translate "Sobota" %}</th>
+                            <th>{% translate "Niedziela" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -42,8 +42,8 @@
             </div>
         {% else %}
             <div class="content-card">
-                <p>Brak danych grafiku do wyświetlenia.</p>
-                <p>Uruchom import grafiku albo dodaj wpisy w panelu administratora.</p>
+                <p>{% translate "Brak danych grafiku do wyświetlenia." %}</p>
+                <p>{% translate "Uruchom import grafiku albo dodaj wpisy w panelu administratora." %}</p>
             </div>
         {% endif %}
     </div>

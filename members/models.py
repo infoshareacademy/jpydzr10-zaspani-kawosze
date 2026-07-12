@@ -4,6 +4,7 @@ import secrets
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 
 def generate_membership_card():
@@ -93,11 +94,31 @@ class PriceItem(models.Model):
 
     @property
     def display_name(self):
-        return f"Karnet na {self.get_duration_months_display()}"
+        return _("Karnet na %(duration)s") % {"duration": self.translated_duration}
 
     @property
     def visits_description(self):
-        return f"Okres ważności: {self.get_duration_months_display()}"
+        return _("Okres ważności: %(duration)s") % {"duration": self.translated_duration}
+
+    @property
+    def translated_duration(self):
+        duration_labels = {
+            1: _("1 miesiąc"),
+            3: _("3 miesiące"),
+            6: _("6 miesięcy"),
+        }
+        return duration_labels.get(self.duration_months, self.get_duration_months_display())
+
+    @property
+    def translated_payment_method(self):
+        payment_method = self.payment_method.strip().lower()
+        payment_method_labels = {
+            "gotówka": _("gotówka"),
+            "gotowka": _("gotówka"),
+            "karta/blik": _("karta/blik"),
+            "karta podarunkowa": _("karta podarunkowa"),
+        }
+        return payment_method_labels.get(payment_method, self.payment_method)
 
 
 class ScheduleEntry(models.Model):

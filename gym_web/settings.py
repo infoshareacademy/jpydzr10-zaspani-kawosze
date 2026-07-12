@@ -5,6 +5,8 @@ Django settings for gym_web project.
 import os
 from pathlib import Path
 
+from django.utils.translation import gettext_lazy as _
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -85,8 +87,8 @@ STATICFILES_DIRS = [
 LANGUAGE_CODE = "pl"
 
 LANGUAGES = [
-    ("en", "English"),
-    ("pl", "Polski"),
+    ("pl", _("Polski")),
+    ("en", _("English")),
 ]
 
 TIME_ZONE = "Europe/Warsaw"

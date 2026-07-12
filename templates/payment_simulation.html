@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}Płatność testowa{% endblock %}
 
@@ -6,7 +7,7 @@
 <section class="hero">
     <div class="content-card payment-card">
         <p class="eyebrow">Symulacja płatności</p>
-        <h1>Potwierdź wybór planu</h1>
+        <h1>{% translate "Potwierdź wybór planu" %}</h1>
         <p class="lead">
             To jest bezpieczna zaślepka płatności przygotowana na potrzeby projektu.
             Nie pobieramy prawdziwych pieniędzy.
@@ -14,17 +15,17 @@
 
         <div class="summary-box">
             <p><strong>Plan:</strong> {{ price.display_name }}</p>
-            <p><strong>Okres karnetu:</strong> {{ price.get_duration_months_display }}</p>
-            <p><strong>Cena:</strong> {{ price.price }} zł</p>
-            <p><strong>Metoda płatności:</strong> {{ price.payment_method }}</p>
+            <p><strong>{% translate "Okres karnetu" %}:</strong> {{ price.get_duration_months_display }}</p>
+            <p><strong>{% translate "Cena" %}:</strong> {{ price.price }} zł</p>
+            <p><strong>{% translate "Metoda płatności" %}:</strong> {{ price.payment_method }}</p>
         </div>
 
         <form method="post">
             {% csrf_token %}
-            <button type="submit">Potwierdź płatność testową</button>
+            <button type="submit">{% translate "Potwierdź płatność testową" %}</button>
         </form>
 
-        <a class="secondary-link" href="{% url 'members:price_list' %}">Wróć do cennika</a>
+        <a class="secondary-link" href="{% url 'members:price_list' %}">{% translate "Wróć do cennika" %}</a>
     </div>
 </section>
 {% endblock %}

@@ -3,6 +3,7 @@ import json
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
+from django.utils.translation import gettext_lazy as _
 
 from members.models import GymMember
 
@@ -15,13 +16,13 @@ def normalize_membership_card(value):
 
 
 class Command(BaseCommand):
-    help = "Importuje klubowiczow z lokalnego pliku members.json do bazy Django."
+    help = _("Importuje klubowiczow z lokalnego pliku members.json do bazy Django.")
 
     def add_arguments(self, parser):
         parser.add_argument(
             "--file",
             default=settings.BASE_DIR / "members.json",
-            help="Sciezka do pliku JSON z klubowiczami.",
+            help=_("Sciezka do pliku JSON z klubowiczami."),
         )
 
     def handle(self, *args, **options):
@@ -31,9 +32,9 @@ class Command(BaseCommand):
             with open(file_path, encoding="utf-8") as json_file:
                 members_data = json.load(json_file)
         except FileNotFoundError as exc:
-            raise CommandError(f"Nie znaleziono pliku: {file_path}") from exc
+            raise CommandError(_("Nie znaleziono pliku: %(file_path)s") % {"file_path": file_path}) from exc
         except json.JSONDecodeError as exc:
-            raise CommandError(f"Niepoprawny JSON w pliku: {file_path}") from exc
+            raise CommandError(_("Niepoprawny JSON w pliku: %(file_path)s") % {"file_path": file_path}) from exc
 
         created_count = 0
         updated_count = 0
@@ -43,7 +44,7 @@ class Command(BaseCommand):
 
             if not source_card:
                 self.stdout.write(
-                    self.style.WARNING("Pominieto rekord bez numeru karty.")
+                    self.style.WARNING(_("Pominieto rekord bez numeru karty."))
                 )
                 continue
 
@@ -65,6 +66,13 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Import zakonczony. Dodano: {created_count}, zaktualizowano: {updated_count}."
+                _(
+                    "Import zakonczony. Dodano: %(created_count)s, "
+                    "zaktualizowano: %(updated_count)s."
+                )
+                % {
+                    "created_count": created_count,
+                    "updated_count": updated_count,
+                }
             )
         )
