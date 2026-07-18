@@ -1,21 +1,26 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Usuń klubowicza{% endblock %}
+{% block title %}{% translate "Usuń klubowicza" %}{% endblock %}
 
 {% block content %}
 <section class="hero">
     <div class="content-card form-card">
-        <p class="eyebrow">Panel administratora</p>
-        <h1>Usuń klubowicza</h1>
+        <p class="eyebrow">{% translate "Panel administratora" %}</p>
+        <h1>{% translate "Usuń klubowicza" %}</h1>
 
-        <p>Czy na pewno chcesz usunąć: {{ member.name }} {{ member.surname }}?</p>
+        <p>
+            {% blocktranslate with name=member.name surname=member.surname trimmed %}
+                Czy na pewno chcesz usunąć: {{ name }} {{ surname }}?
+            {% endblocktranslate %}
+        </p>
 
         <form method="post">
             {% csrf_token %}
-            <button type="submit">Tak, usuń</button>
+            <button type="submit">{% translate "Tak, usuń" %}</button>
         </form>
 
-        <a class="secondary-link" href="{% url 'members:list' %}">Anuluj</a>
+        <a class="secondary-link" href="{% url 'members:list' %}">{% translate "Anuluj" %}</a>
     </div>
 </section>
 {% endblock %}

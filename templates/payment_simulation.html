@@ -1,23 +1,25 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block title %}Płatność testowa{% endblock %}
+{% block title %}{% translate "Płatność testowa" %}{% endblock %}
 
 {% block content %}
 <section class="hero">
     <div class="content-card payment-card">
-        <p class="eyebrow">Symulacja płatności</p>
+        <p class="eyebrow">{% translate "Symulacja płatności" %}</p>
         <h1>{% translate "Potwierdź wybór planu" %}</h1>
         <p class="lead">
-            To jest bezpieczna zaślepka płatności przygotowana na potrzeby projektu.
-            Nie pobieramy prawdziwych pieniędzy.
+            {% blocktranslate trimmed %}
+                To jest bezpieczna zaślepka płatności przygotowana na potrzeby projektu.
+                Nie pobieramy prawdziwych pieniędzy.
+            {% endblocktranslate %}
         </p>
 
         <div class="summary-box">
-            <p><strong>Plan:</strong> {{ price.display_name }}</p>
-            <p><strong>{% translate "Okres karnetu" %}:</strong> {{ price.get_duration_months_display }}</p>
+            <p><strong>{% translate "Plan" %}:</strong> {{ price.display_name }}</p>
+            <p><strong>{% translate "Okres karnetu" %}:</strong> {{ price.translated_duration }}</p>
             <p><strong>{% translate "Cena" %}:</strong> {{ price.price }} zł</p>
-            <p><strong>{% translate "Metoda płatności" %}:</strong> {{ price.payment_method }}</p>
+            <p><strong>{% translate "Metoda płatności" %}:</strong> {{ price.translated_payment_method }}</p>
         </div>
 
         <form method="post">

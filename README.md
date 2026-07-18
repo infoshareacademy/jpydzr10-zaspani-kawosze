@@ -29,29 +29,42 @@ Domyślnie projekt korzysta z bazy SQLite.
 1. Utwórz i aktywuj środowisko wirtualne.
 2. Zainstaluj zależności:
 
-```powershell
+```shell
 pip install -r requirements.txt
 ```
 
-3. Wykonaj migracje:
+3. Opcjonalnie skopiuj wartości z `.env.example` do zmiennych środowiskowych.
+   Przy uruchomieniu lokalnym aplikacja utworzy ignorowany przez Git plik
+   `.django-secret-key`, jeśli `DJANGO_SECRET_KEY` nie jest ustawiony.
 
-```powershell
+4. Wykonaj migracje:
+
+```shell
 python manage.py migrate
 ```
 
-4. Zaimportuj dane startowe:
+5. Zaimportuj dane startowe:
 
-```powershell
+```shell
 python manage.py import_members
 python manage.py import_price_list --clear
 python manage.py import_schedule --clear
 ```
 
-5. Uruchom serwer:
+6. Uruchom serwer:
 
-```powershell
+```shell
 python manage.py runserver
 ```
+
+Po zmianie plików `locale/*/django.po` przebuduj tłumaczenia:
+
+```shell
+python manage.py compilemessages --ignore=".venv/*"
+```
+
+Skompilowane katalogi językowe używane przez aplikację są również zapisane
+w repozytorium.
 
 ## Główne adresy
 
@@ -82,20 +95,24 @@ Raport PDF można pobrać z listy klubowiczów w panelu admina:
 
 ## Formularz kontaktowy i e-mail
 
-Formularz wysyła wiadomość do aktywnych superuserów, którzy mają uzupełniony adres e-mail. Jeśli taki adres nie istnieje, wiadomość jest wypisywana w konsoli serwera.
+Formularz wysyła wiadomość do adresów z `CONTACT_RECIPIENTS` oraz do aktywnych
+superuserów, którzy mają uzupełniony adres e-mail. Jeśli nie ma żadnego odbiorcy,
+wiadomość nie jest wysyłana, a jej zawartość nie trafia do logów.
 
 Do prawdziwej wysyłki SMTP ustaw zmienne środowiskowe:
 
-```powershell
-$env:EMAIL_HOST="smtp.example.com"
-$env:EMAIL_PORT="587"
-$env:EMAIL_HOST_USER="konto@example.com"
-$env:EMAIL_HOST_PASSWORD="haslo-aplikacji"
-$env:EMAIL_USE_TLS="true"
-$env:DEFAULT_FROM_EMAIL="konto@example.com"
+```shell
+export EMAIL_HOST="smtp.example.com"
+export EMAIL_PORT="587"
+export EMAIL_HOST_USER="konto@example.com"
+export EMAIL_HOST_PASSWORD="haslo-aplikacji"
+export EMAIL_USE_TLS="true"
+export DEFAULT_FROM_EMAIL="konto@example.com"
+export CONTACT_RECIPIENTS="kontakt@example.com"
 ```
 
-Bez `EMAIL_HOST` projekt używa bezpiecznego backendu konsolowego.
+Bez `EMAIL_HOST` projekt używa backendu testowego, który nie wysyła wiadomości
+i nie wypisuje danych formularza w konsoli.
 
 ## Testy i sprawdzenie
 
@@ -107,8 +124,29 @@ python manage.py check
 
 Uruchomienie testów:
 
-```powershell
+```shell
+python manage.py test
 python -m unittest discover -s tests
+```
+
+Sprawdzenie, czy modele mają komplet migracji:
+
+```shell
+python manage.py makemigrations --check --dry-run
+```
+
+## Konfiguracja produkcyjna
+
+Przed uruchomieniem poza komputerem lokalnym:
+
+1. ustaw `DJANGO_DEBUG=false`,
+2. ustaw losowy `DJANGO_SECRET_KEY`,
+3. uzupełnij `DJANGO_ALLOWED_HOSTS` i `DJANGO_CSRF_TRUSTED_ORIGINS`,
+4. skonfiguruj SMTP i `CONTACT_RECIPIENTS`,
+5. sprawdź ustawienia poleceniem:
+
+```shell
+python manage.py check --deploy
 ```
 
 ## Starsza wersja konsolowa

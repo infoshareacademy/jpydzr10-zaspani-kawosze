@@ -6,30 +6,61 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zaspani Kawosze 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-12 20:00+0200\n"
+"POT-Creation-Date: 2026-07-18 23:18+0200\n"
+"PO-Revision-Date: 2026-07-18 23:10+0200\n"
+"Last-Translator: Zaspani Kawosze Team\n"
 "Language-Team: English\n"
 "Language: en\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: gym_web/settings.py:90
+#: gym_web/settings.py:136
 msgid "Polski"
-msgstr ""
+msgstr "Polish"
 
-#: gym_web/settings.py:91
+#: gym_web/settings.py:137
 msgid "English"
-msgstr ""
+msgstr "English"
 
-#: members/forms.py:30
+#: members/forms.py:13 members/forms.py:24
+#: templates/members/member_list.html:19
+msgid "Imię"
+msgstr "First name"
+
+#: members/forms.py:14 members/forms.py:25
+#: templates/members/member_list.html:20
+msgid "Nazwisko"
+msgstr "Last name"
+
+#: members/forms.py:15 members/forms.py:26
+msgid "Numer telefonu"
+msgstr "Phone number"
+
+#: members/forms.py:31
 msgid "Imię i nazwisko"
 msgstr "Full name"
 
-#: members/forms.py:31
+#: members/forms.py:32
 msgid "Adres e-mail"
 msgstr "Email address"
 
-#: members/forms.py:32
+#: members/forms.py:34
 msgid "Wiadomość"
 msgstr "Message"
+
+#: members/forms.py:41 templates/account/details.html:14
+msgid "Login"
+msgstr "Username"
+
+#: members/forms.py:42
+msgid "Hasło"
+msgstr "Password"
+
+#: members/forms.py:44
+msgid "Powtórz hasło"
+msgstr "Confirm password"
 
 #: members/management/commands/import_members.py:19
 msgid "Importuje klubowiczow z lokalnego pliku members.json do bazy Django."
@@ -120,59 +151,187 @@ msgstr "yoga"
 msgid "zdrowy kręgosłup"
 msgstr "healthy spine"
 
-#: templates/admin/login.html:20
-msgid "Rejestracja"
-msgstr ""
+#: members/views.py:61
+msgid "Dane konta zostały pomyślnie zapisane."
+msgstr "Account details saved successfully."
 
-#: templates/admin/login.html:20 templates/base.html:86
+#: members/views.py:86
+msgid "Hasło zostało pomyślnie zmienione."
+msgstr "Password changed successfully."
+
+#: members/views.py:156 members/views.py:157 templates/admin/login.html:22
+msgid "Rejestracja"
+msgstr "Registration"
+
+#: members/views.py:156 members/views.py:157 templates/admin/login.html:22
+#: templates/base.html:89
 msgid "Logowanie"
 msgstr "Log in"
 
-#: templates/admin/login.html:23
-msgid "Utwórz konto klubowicza."
-msgstr ""
+#: members/views.py:183
+msgid "Wiadomość z formularza kontaktowego"
+msgstr "Message from the contact form"
+
+#: members/views.py:214
+msgid "Wiadomość nie mogła zostać wysłana. Spróbuj ponownie później."
+msgstr "The message could not be sent. Please try again later."
+
+#: members/views.py:221
+msgid "Wiadomość została wysłana do administratora!"
+msgstr "The message was sent to the administrator!"
+
+#: members/views.py:227
+msgid "Nie skonfigurowano adresu odbiorcy. Wiadomość nie została wysłana."
+msgstr "No recipient address is configured. The message was not sent."
+
+#: members/views.py:280
+#, python-format
+msgid "%(plan)s został aktywowany."
+msgstr "%(plan)s has been activated."
+
+#: members/views.py:340
+msgid "Klubowicz został pomyślnie dodany."
+msgstr "Member added successfully."
+
+#: members/views.py:351 templates/members/member_list.html:12
+msgid "Dodaj klubowicza"
+msgstr "Add member"
+
+#: members/views.py:352
+msgid "Zapisz"
+msgstr "Save"
+
+#: members/views.py:368
+msgid "Dane klubowicza zostały pomyślnie zaktualizowane."
+msgstr "Member details updated successfully."
+
+#: members/views.py:379
+msgid "Edytuj klubowicza"
+msgstr "Edit member"
+
+#: members/views.py:380
+msgid "Zapisz zmiany"
+msgstr "Save changes"
+
+#: members/views.py:394
+msgid "Klubowicz został pomyślnie usunięty."
+msgstr "Member deleted successfully."
+
+#: templates/account/change_password.html:4
+#: templates/account/change_password.html:10 templates/base.html:81
+msgid "Zmiana hasła"
+msgstr "Change password"
+
+#: templates/account/change_password.html:9 templates/account/details.html:4
+#: templates/account/details.html:9 templates/base.html:77
+msgid "Moje konto"
+msgstr "My account"
+
+#: templates/account/change_password.html:15
+msgid "Zapisz nowe hasło"
+msgstr "Save new password"
+
+#: templates/account/change_password.html:18
+msgid "Wróć do danych konta"
+msgstr "Back to account details"
+
+#: templates/account/details.html:10 templates/base.html:80
+msgid "Dane konta"
+msgstr "Account details"
+
+#: templates/account/details.html:18
+msgid "Status konta"
+msgstr "Account status"
+
+#: templates/account/details.html:21
+msgid "Aktywny"
+msgstr "Active"
+
+#: templates/account/details.html:23 templates/base.html:73
+msgid "Nieaktywny"
+msgstr "Inactive"
+
+#: templates/account/details.html:28 templates/members/member_list.html:22
+msgid "Numer karty"
+msgstr "Card number"
+
+#: templates/account/details.html:33
+msgid "Zakupiony karnet"
+msgstr "Membership plan"
+
+#: templates/account/details.html:37
+msgid "Ważny do"
+msgstr "Valid until"
+
+#: templates/account/details.html:41
+msgid "Pozostały czas"
+msgstr "Time remaining"
+
+#: templates/account/details.html:43
+#, python-format
+msgid "%(days)s dzień"
+msgid_plural "%(days)s dni"
+msgstr[0] "%(days)s day"
+msgstr[1] "%(days)s days"
+
+#: templates/account/details.html:54
+msgid "Edytuj dane"
+msgstr "Edit details"
+
+#: templates/account/details.html:58
+msgid "Zapisz dane"
+msgstr "Save details"
+
+#: templates/admin/login.html:21
+msgid "Siłownia Zaspani"
+msgstr "Zaspani Gym"
 
 #: templates/admin/login.html:25
+msgid "Utwórz konto klubowicza."
+msgstr "Create a member account."
+
+#: templates/admin/login.html:27
 msgid "Zaloguj się do swojego konta."
-msgstr ""
+msgstr "Log in to your account."
 
-#: templates/admin/login.html:47
+#: templates/admin/login.html:49
 msgid "Zarejestruj się"
-msgstr ""
+msgstr "Register"
 
-#: templates/admin/login.html:47
+#: templates/admin/login.html:49
 msgid "Zaloguj się"
-msgstr ""
-
-#: templates/admin/login.html:52
-msgid "masz konto? Zaloguj się"
-msgstr ""
+msgstr "Log in"
 
 #: templates/admin/login.html:54
-msgid "zarejestruj się"
-msgstr ""
+msgid "masz konto? Zaloguj się"
+msgstr "Already have an account? Log in"
 
-#: templates/admin/login.html:57
+#: templates/admin/login.html:56
+msgid "zarejestruj się"
+msgstr "Create an account"
+
+#: templates/admin/login.html:59
 msgid "powrót do strony głównej"
-msgstr ""
+msgstr "Back to home"
 
 #: templates/base.html:27
 msgid "Home"
 msgstr "Home"
 
-#: templates/base.html:28 templates/price_list.html:9
+#: templates/base.html:28 templates/price_list.html:4
+#: templates/price_list.html:9
 msgid "Cennik"
 msgstr "Pricing"
 
-#: templates/base.html:29 templates/schedule.html:10
+#: templates/base.html:29 templates/schedule.html:5 templates/schedule.html:10
 msgid "Grafik"
 msgstr "Schedule"
 
-#: templates/base.html:31 templates/contact.html:11
+#: templates/base.html:31 templates/contact.html:4 templates/contact.html:11
 msgid "Kontakt"
 msgstr "Contact"
 
-#: templates/base.html:33
+#: templates/base.html:33 templates/members/member_list.html:4
 msgid "Klubowicze"
 msgstr "Members"
 
@@ -188,23 +347,7 @@ msgstr "Logged in"
 msgid "Aktywny do"
 msgstr "Active until"
 
-#: templates/base.html:73
-msgid "Nieaktywny"
-msgstr "Inactive"
-
-#: templates/base.html:77
-msgid "Moje konto"
-msgstr "My account"
-
-#: templates/base.html:80
-msgid "Dane konta"
-msgstr "Account details"
-
-#: templates/base.html:81
-msgid "Zmiana hasła"
-msgstr "Change password"
-
-#: templates/base.html:82
+#: templates/base.html:84
 msgid "Wyloguj"
 msgstr "Log out"
 
@@ -244,6 +387,14 @@ msgstr ""
 #: templates/faq.html:29
 msgid "Brak pytań FAQ do wyświetlenia."
 msgstr "No FAQ to show"
+
+#: templates/home.html:5
+msgid "Strona główna"
+msgstr "Home"
+
+#: templates/home.html:15
+msgid "Ekipa siłowni"
+msgstr "Gym team"
 
 #: templates/home.html:18
 msgid "Witamy w naszej siłowni"
@@ -297,29 +448,104 @@ msgstr ""
 "simply want to meet here and enjoy a tasty drink, you are warmly welcome "
 "too. Who knows, maybe afterwards you will feel like training?"
 
+#: templates/home.html:64
+msgid "Wnętrze siłowni"
+msgstr "Gym interior"
+
+#: templates/members/member_confirm_delete.html:4
+#: templates/members/member_confirm_delete.html:10
+msgid "Usuń klubowicza"
+msgstr "Delete member"
+
+#: templates/members/member_confirm_delete.html:9
+#: templates/members/member_list.html:9
+msgid "Panel administratora"
+msgstr "Administrator panel"
+
+#: templates/members/member_confirm_delete.html:13
+#, python-format
+msgid "Czy na pewno chcesz usunąć: %(name)s %(surname)s?"
+msgstr "Are you sure you want to delete %(name)s %(surname)s?"
+
+#: templates/members/member_confirm_delete.html:20
+msgid "Tak, usuń"
+msgstr "Yes, delete"
+
+#: templates/members/member_confirm_delete.html:23
+msgid "Anuluj"
+msgstr "Cancel"
+
+#: templates/members/member_form.html:17
+msgid "Wróć do listy"
+msgstr "Back to list"
+
+#: templates/members/member_list.html:10
+msgid "Lista klubowiczów"
+msgstr "Member list"
+
+#: templates/members/member_list.html:21
+msgid "Telefon"
+msgstr "Phone"
+
+#: templates/members/member_list.html:23
+msgid "Akcje"
+msgstr "Actions"
+
+#: templates/members/member_list.html:34
+msgid "Edytuj"
+msgstr "Edit"
+
+#: templates/members/member_list.html:35
+msgid "Usuń"
+msgstr "Delete"
+
+#: templates/members/member_list.html:43
+msgid "Brak klubowiczów w bazie."
+msgstr "There are no members in the database."
+
+#: templates/payment_simulation.html:4
+msgid "Płatność testowa"
+msgstr "Test payment"
+
+#: templates/payment_simulation.html:9
+msgid "Symulacja płatności"
+msgstr "Payment simulation"
+
 #: templates/payment_simulation.html:10
 msgid "Potwierdź wybór planu"
 msgstr "Confirm the chosen plan"
 
-#: templates/payment_simulation.html:18
-msgid "Okres karnetu"
-msgstr "Carnet terms"
+#: templates/payment_simulation.html:12
+msgid ""
+"To jest bezpieczna zaślepka płatności przygotowana na potrzeby projektu. Nie "
+"pobieramy prawdziwych pieniędzy."
+msgstr ""
+"This is a safe payment placeholder prepared for the project. No real money "
+"is charged."
 
 #: templates/payment_simulation.html:19
+msgid "Plan"
+msgstr "Plan"
+
+#: templates/payment_simulation.html:20
+msgid "Okres karnetu"
+msgstr "Membership period"
+
+#: templates/payment_simulation.html:21
 msgid "Cena"
 msgstr "Price"
 
-#: templates/payment_simulation.html:20
+#: templates/payment_simulation.html:22
 msgid "Metoda płatności"
 msgstr "Payment method"
 
-#: templates/payment_simulation.html:25
+#: templates/payment_simulation.html:27
 msgid "Potwierdź płatność testową"
 msgstr "Confirm test payment"
 
-#: templates/payment_simulation.html:28
+#: templates/payment_simulation.html:30
 msgid "Wróć do cennika"
-msgstr "Return do price list"
+msgstr "Back to pricing"
 
 #: templates/price_list.html:10
 msgid "Wybierz plan dla siebie"

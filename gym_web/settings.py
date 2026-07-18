@@ -3,18 +3,67 @@ Django settings for gym_web project.
 """
 
 import os
+import secrets
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
 from django.utils.translation import gettext_lazy as _
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-^e%nt)1&6@k(ide83aj)j3wtz&%j%8dc)y2#guv$9vz=u5_k0y"
 
-DEBUG = True
+def env_bool(name, default=False):
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
+
+DEBUG = env_bool("DJANGO_DEBUG", default=True)
+
+
+def development_secret_key():
+    secret_path = Path(
+        os.getenv("DJANGO_DEV_SECRET_FILE")
+        or BASE_DIR / ".django-secret-key"
+    )
+    if secret_path.exists():
+        saved_secret = secret_path.read_text(encoding="utf-8").strip()
+        if saved_secret:
+            return saved_secret
+
+    generated_secret = secrets.token_urlsafe(50)
+    try:
+        secret_path.write_text(generated_secret, encoding="utf-8")
+        secret_path.chmod(0o600)
+    except OSError:
+        pass
+    return generated_secret
+
+
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured(
+            "DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is disabled."
+        )
+    SECRET_KEY = development_secret_key()
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv(
+        "DJANGO_ALLOWED_HOSTS",
+        "127.0.0.1,localhost,testserver",
+    ).split(",")
+    if host.strip()
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
 
 
 INSTALLED_APPS = [
@@ -39,6 +88,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "gym_web.urls"
+LOGIN_URL = "admin_login"
 
 TEMPLATES = [
     {
@@ -61,7 +111,7 @@ WSGI_APPLICATION = "gym_web.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": os.getenv("DJANGO_DB_PATH") or BASE_DIR / "db.sqlite3",
     }
 }
 
@@ -78,10 +128,6 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
-]
-
-STATICFILES_DIRS = [
-    BASE_DIR / "static"
 ]
 
 LANGUAGE_CODE = "pl"
@@ -101,9 +147,7 @@ LOCALE_PATHS = [
     BASE_DIR / "locale",
 ]
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-STATIC_URL = '/static/'
+STATIC_URL = "/static/"
 
 STATICFILES_DIRS = [
     BASE_DIR / "static",
@@ -125,6 +169,33 @@ EMAIL_BACKEND = os.getenv(
     (
         "django.core.mail.backends.smtp.EmailBackend"
         if EMAIL_HOST
-        else "django.core.mail.backends.console.EmailBackend"
+        else "django.core.mail.backends.dummy.EmailBackend"
     ),
 )
+
+CONTACT_RECIPIENTS = [
+    address.strip()
+    for address in os.getenv("CONTACT_RECIPIENTS", "").split(",")
+    if address.strip()
+]
+
+if not DEBUG:
+    if EMAIL_BACKEND in {
+        "django.core.mail.backends.console.EmailBackend",
+        "django.core.mail.backends.dummy.EmailBackend",
+    }:
+        raise ImproperlyConfigured(
+            "Configure SMTP before disabling DJANGO_DEBUG."
+        )
+    SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", default=True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_SECURE_HSTS_SECONDS", "31536000"))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool(
+        "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS",
+        default=True,
+    )
+    SECURE_HSTS_PRELOAD = env_bool("DJANGO_SECURE_HSTS_PRELOAD", default=True)
+
+if env_bool("DJANGO_BEHIND_HTTPS_PROXY"):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
