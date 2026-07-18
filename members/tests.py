@@ -1,16 +1,16 @@
-from contextlib import redirect_stdout
 from io import StringIO
 from datetime import timedelta
 import json
 from pathlib import Path
 import tempfile
+from unittest.mock import patch
 
 from django.core.management import call_command
 from django.core import mail
 from django.contrib.auth import get_user_model
 from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 from members.management.commands.import_members import normalize_membership_card
 from members.admin import GymMemberAdmin, export_members_pdf
@@ -141,6 +141,37 @@ class WebPageTests(TestCase):
         self.assertContains(response, "Symulacja płatności")
         self.assertContains(response, "120 zł")
 
+    def test_english_payment_simulation_translates_database_values(self):
+        user = get_user_model().objects.create_user(
+            username="english-buyer",
+            password="testpass123",
+        )
+        GymMember.objects.create(
+            user=user,
+            name="English",
+            surname="Buyer",
+            tel_no="",
+        )
+        self.client.force_login(user)
+        price = PriceItem.objects.create(
+            entry_type="karnet",
+            duration_months=3,
+            price="100",
+            payment_method="karta/blik",
+        )
+
+        with translation.override("en"):
+            response = self.client.get(
+                reverse("members:select_plan", args=[price.id])
+            )
+
+        self.assertEqual(200, response.status_code)
+        self.assertContains(response, "Payment simulation")
+        self.assertContains(response, "3 months")
+        self.assertContains(response, "card/BLIK")
+        self.assertNotContains(response, "3 miesiące")
+        self.assertNotContains(response, "karta/blik")
+
     def test_payment_simulation_post_returns_to_price_list(self):
         user = get_user_model().objects.create_user(
             username="buyer",
@@ -167,7 +198,10 @@ class WebPageTests(TestCase):
 
         member.refresh_from_db()
         self.assertEqual(200, response.status_code)
-        self.assertContains(response, "został aktywowany")
+        self.assertContains(
+            response,
+            "Karnet na 3 miesiące został aktywowany.",
+        )
         self.assertContains(response, "Aktywny do")
         self.assertEqual(price, member.membership_plan)
         self.assertTrue(member.has_active_membership)
@@ -197,7 +231,24 @@ class WebPageTests(TestCase):
         response = self.client.get(reverse("members:contact"))
 
         self.assertEqual(200, response.status_code)
-        self.assertContains(response, "Wersja demo")
+        self.assertContains(response, "Lub skontaktuj się z nami mailowo")
+        self.assertContains(response, 'name="email"')
+
+    def test_english_registration_page_is_translated(self):
+        with translation.override("en"):
+            response = self.client.get(
+                f"{reverse('admin_login')}?register=1&next=/en/"
+            )
+
+        self.assertEqual(200, response.status_code)
+        self.assertContains(response, '<html lang="en">')
+        self.assertContains(response, "Registration")
+        self.assertContains(response, "Create a member account.")
+        self.assertContains(
+            response,
+            'href="/en/admin/login/?next=/en/"',
+        )
+        self.assertNotContains(response, "Utwórz konto klubowicza.")
 
     def test_members_list_requires_admin_login(self):
         response = self.client.get(reverse("members:list"))
@@ -261,11 +312,34 @@ class AccountPanelTests(TestCase):
         self.assertContains(response, "Wyloguj")
         self.assertContains(response, "Nieaktywny")
 
+    def test_logout_requires_post(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(reverse("members:logout"))
+
+        self.assertEqual(405, response.status_code)
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_logout_post_ends_session(self):
+        self.client.force_login(self.user)
+
+        response = self.client.post(reverse("members:logout"))
+
+        self.assertEqual(302, response.status_code)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
     def test_account_page_requires_login(self):
         response = self.client.get(reverse("members:account"))
 
         self.assertEqual(302, response.status_code)
         self.assertIn("/admin/login/", response["Location"])
+
+    def test_english_account_redirects_to_english_login(self):
+        with translation.override("en"):
+            response = self.client.get(reverse("members:account"))
+
+        self.assertEqual(302, response.status_code)
+        self.assertIn("/en/admin/login/", response["Location"])
 
     def test_account_page_shows_member_data(self):
         self.client.force_login(self.user)
@@ -277,6 +351,18 @@ class AccountPanelTests(TestCase):
         self.assertContains(response, "Jan")
         self.assertContains(response, "Kowalski")
         self.assertContains(response, "A1B2C3")
+
+    def test_english_account_page_is_translated(self):
+        self.client.force_login(self.user)
+
+        with translation.override("en"):
+            response = self.client.get(reverse("members:account"))
+
+        self.assertEqual(200, response.status_code)
+        self.assertContains(response, "Account details")
+        self.assertContains(response, "Account status")
+        self.assertContains(response, "Card number")
+        self.assertContains(response, "First name")
 
     def test_password_change_keeps_user_logged_in(self):
         self.client.force_login(self.user)
@@ -429,22 +515,58 @@ class ContactEmailTests(TestCase):
         self.assertContains(response, "Wiadomość została wysłana do administratora!")
 
     @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
-    def test_contact_form_prints_to_console_without_superuser_email(self):
-        output = StringIO()
-
-        with redirect_stdout(output):
-            response = self.client.post(
-                reverse("members:contact"),
-                {
-                    "name": "Anna Nowak",
-                    "email": "anna@example.com",
-                    "message": "Wiadomosc testowa.",
-                },
-                follow=True,
-            )
+    def test_contact_form_does_not_log_personal_data_without_recipient(self):
+        response = self.client.post(
+            reverse("members:contact"),
+            {
+                "name": "Anna Nowak",
+                "email": "anna@example.com",
+                "message": "Wiadomosc testowa.",
+            },
+            follow=True,
+        )
 
         self.assertEqual(200, response.status_code)
         self.assertEqual(0, len(mail.outbox))
-        self.assertIn("BRAK SUPERUSERA Z ADRESEM E-MAIL", output.getvalue())
-        self.assertIn("anna@example.com", output.getvalue())
-        self.assertContains(response, "Wiadomość została zapisana w konsoli.")
+        self.assertContains(
+            response,
+            "Nie skonfigurowano adresu odbiorcy. Wiadomość nie została wysłana.",
+        )
+
+    @override_settings(
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+        CONTACT_RECIPIENTS=["kontakt@example.com"],
+    )
+    def test_contact_form_uses_configured_recipient(self):
+        response = self.client.post(
+            reverse("members:contact"),
+            {
+                "name": "Anna Nowak",
+                "email": "anna@example.com",
+                "message": "Wiadomosc testowa.",
+            },
+            follow=True,
+        )
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual(1, len(mail.outbox))
+        self.assertEqual(["kontakt@example.com"], mail.outbox[0].to)
+
+    @override_settings(CONTACT_RECIPIENTS=["kontakt@example.com"])
+    @patch("members.views.send_mail", side_effect=OSError)
+    def test_contact_form_handles_email_backend_failure(self, _send_mail):
+        response = self.client.post(
+            reverse("members:contact"),
+            {
+                "name": "Anna Nowak",
+                "email": "anna@example.com",
+                "message": "Wiadomosc testowa.",
+            },
+            follow=True,
+        )
+
+        self.assertEqual(200, response.status_code)
+        self.assertContains(
+            response,
+            "Wiadomość nie mogła zostać wysłana. Spróbuj ponownie później.",
+        )

@@ -50,7 +50,7 @@ class Command(BaseCommand):
 
             membership_card = normalize_membership_card(source_card)
 
-            _, created = GymMember.objects.update_or_create(
+            _member, created = GymMember.objects.update_or_create(
                 membership_card=membership_card,
                 defaults={
                     "name": member_data.get("name", ""),

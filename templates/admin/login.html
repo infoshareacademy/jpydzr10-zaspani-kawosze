@@ -1,7 +1,9 @@
 {% load static %}
+{% load i18n %}
 
 <!DOCTYPE html>
-<html lang="pl">
+{% get_current_language as current_language %}
+<html lang="{{ current_language }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +18,7 @@
             <input type="hidden" name="mode" value="{% if is_register %}register{% else %}login{% endif %}">
 
             <div class="auth-heading">
-                <span class="auth-brand">Siłownia Zaspani</span>
+                <span class="auth-brand">{% translate "Siłownia Zaspani" %}</span>
                 <h1>{% if is_register %}{%translate "Rejestracja"%}{% else %}{%translate "Logowanie"%}{% endif %}</h1>
                 <p>
                     {% if is_register %}
@@ -49,9 +51,9 @@
 
             <div class="auth-links">
                 {% if is_register %}
-                    <a href="/admin/login/?next={{ next }}">{%translate "masz konto? Zaloguj się"%}</a>
+                    <a href="{% url 'admin_login' %}?next={{ next }}">{%translate "masz konto? Zaloguj się"%}</a>
                 {% else %}
-                    <a href="/admin/login/?register=1&next={{ next }}">{%translate "zarejestruj się"%}</a>
+                    <a href="{% url 'admin_login' %}?register=1&next={{ next }}">{%translate "zarejestruj się"%}</a>
                 {% endif %}
 
                 <a href="{% url 'members:home' %}">{%translate "powrót do strony głównej"%}</a>

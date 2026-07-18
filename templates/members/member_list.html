@@ -1,25 +1,26 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Klubowicze{% endblock %}
+{% block title %}{% translate "Klubowicze" %}{% endblock %}
 
 {% block content %}
 <section class="hero">
     <div class="content-card wide-card">
-        <p class="eyebrow">Panel administratora</p>
-        <h1>Lista klubowiczów</h1>
+        <p class="eyebrow">{% translate "Panel administratora" %}</p>
+        <h1>{% translate "Lista klubowiczów" %}</h1>
 
-        <p><a class="button-link" href="{% url 'members:add' %}">Dodaj klubowicza</a></p>
+        <p><a class="button-link" href="{% url 'members:add' %}">{% translate "Dodaj klubowicza" %}</a></p>
 
         {% if members %}
             <div class="table-card plain-table-card">
                 <table class="schedule-table">
                     <thead>
                         <tr>
-                            <th>Imię</th>
-                            <th>Nazwisko</th>
-                            <th>Telefon</th>
-                            <th>Numer karty</th>
-                            <th>Akcje</th>
+                            <th>{% translate "Imię" %}</th>
+                            <th>{% translate "Nazwisko" %}</th>
+                            <th>{% translate "Telefon" %}</th>
+                            <th>{% translate "Numer karty" %}</th>
+                            <th>{% translate "Akcje" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -30,8 +31,8 @@
                                 <td>{{ member.tel_no }}</td>
                                 <td>{{ member.membership_card }}</td>
                                 <td>
-                                    <a href="{% url 'members:edit' member.id %}">Edytuj</a>
-                                    <a href="{% url 'members:delete' member.id %}">Usuń</a>
+                                    <a href="{% url 'members:edit' member.id %}">{% translate "Edytuj" %}</a>
+                                    <a href="{% url 'members:delete' member.id %}">{% translate "Usuń" %}</a>
                                 </td>
                             </tr>
                         {% endfor %}
@@ -39,7 +40,7 @@
                 </table>
             </div>
         {% else %}
-            <p>Brak klubowiczów w bazie.</p>
+            <p>{% translate "Brak klubowiczów w bazie." %}</p>
         {% endif %}
     </div>
 </section>

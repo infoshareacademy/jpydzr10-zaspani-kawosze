@@ -1,4 +1,5 @@
 import calendar
+import smtplib
 
 from django.conf import settings
 from django.contrib import messages
@@ -12,8 +13,9 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
-from django.utils.translation import get_language
+from django.utils.translation import get_language, gettext as _
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
 
 from members.forms import (
     AccountDetailsForm,
@@ -26,21 +28,22 @@ from members.models import GymMember, PriceItem, ScheduleEntry
 
 superuser_required = user_passes_test(
     lambda user: user.is_superuser,
-    login_url="/admin/login/",
+    login_url="admin_login",
 )
 
 def home(request: HttpRequest) -> HttpResponse:
     return render(request, "home.html")
 
 
+@require_POST
 def logout_user(request: HttpRequest) -> HttpResponse:
     logout(request)
     return redirect("members:home")
 
 
-@login_required(login_url="/admin/login/")
+@login_required
 def account_details(request: HttpRequest) -> HttpResponse:
-    member, _ = GymMember.objects.get_or_create(
+    member, _created = GymMember.objects.get_or_create(
         user=request.user,
         defaults={
             "name": request.user.username,
@@ -53,7 +56,10 @@ def account_details(request: HttpRequest) -> HttpResponse:
         form = AccountDetailsForm(request.POST, instance=member)
         if form.is_valid():
             form.save()
-            messages.success(request, "Dane konta zostały pomyślnie zapisane.")
+            messages.success(
+                request,
+                _("Dane konta zostały pomyślnie zapisane."),
+            )
             return redirect("members:account")
     else:
         form = AccountDetailsForm(instance=member)
@@ -68,14 +74,17 @@ def account_details(request: HttpRequest) -> HttpResponse:
     )
 
 
-@login_required(login_url="/admin/login/")
+@login_required
 def change_password(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
         form = PasswordChangeForm(request.user, request.POST)
         if form.is_valid():
             user = form.save()
             update_session_auth_hash(request, user)
-            messages.success(request, "Hasło zostało pomyślnie zmienione.")
+            messages.success(
+                request,
+                _("Hasło zostało pomyślnie zmienione."),
+            )
             return redirect("members:account")
     else:
         form = PasswordChangeForm(request.user)
@@ -144,8 +153,8 @@ def admin_login_or_register(request: HttpRequest) -> HttpResponse:
             "register_form": register_form,
             "is_register": is_register,
             "next": next_url,
-            "site_header": "Rejestracja" if is_register else "Logowanie",
-            "title": "Rejestracja" if is_register else "Logowanie",
+            "site_header": _("Rejestracja") if is_register else _("Logowanie"),
+            "title": _("Rejestracja") if is_register else _("Logowanie"),
         },
     )
 
@@ -171,35 +180,53 @@ def contact(request):
 
         if form.is_valid():
 
-            name = form.cleaned_data["name"]
-            email = form.cleaned_data["email"]
-            message = form.cleaned_data["message"]
-            subject = f"Wiadomość od {name}"
-            email_body = f"Email nadawcy: {email}\n\n{message}"
-            recipient_list = list(
+            subject = _("Wiadomość z formularza kontaktowego")
+            email_body = (
+                f"Imię i nazwisko: {form.cleaned_data['name']}\n"
+                f"Email nadawcy: {form.cleaned_data['email']}\n\n"
+                f"{form.cleaned_data['message']}"
+            )
+            superuser_recipients = list(
                 get_user_model()
                 .objects.filter(is_superuser=True, is_active=True)
                 .exclude(email="")
                 .values_list("email", flat=True)
                 .distinct()
             )
+            recipient_list = list(
+                dict.fromkeys(
+                    [*settings.CONTACT_RECIPIENTS, *superuser_recipients]
+                )
+            )
 
             if recipient_list:
-                send_mail(
-                    subject=subject,
-                    message=email_body,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=recipient_list,
-                )
-                messages.success(request, "Wiadomość została wysłana do administratora!")
+                try:
+                    send_mail(
+                        subject=subject,
+                        message=email_body,
+                        from_email=settings.DEFAULT_FROM_EMAIL,
+                        recipient_list=recipient_list,
+                    )
+                except (OSError, smtplib.SMTPException):
+                    messages.error(
+                        request,
+                        _(
+                            "Wiadomość nie mogła zostać wysłana. "
+                            "Spróbuj ponownie później."
+                        ),
+                    )
+                else:
+                    messages.success(
+                        request,
+                        _("Wiadomość została wysłana do administratora!"),
+                    )
             else:
-                print("\n--- WIADOMOŚĆ Z FORMULARZA KONTAKTOWEGO ---")
-                print(f"Temat: {subject}")
-                print(email_body)
-                print("--- BRAK SUPERUSERA Z ADRESEM E-MAIL ---\n")
-                messages.success(
+                messages.error(
                     request,
-                    "Brak adresu administratora. Wiadomość została zapisana w konsoli.",
+                    _(
+                        "Nie skonfigurowano adresu odbiorcy. "
+                        "Wiadomość nie została wysłana."
+                    ),
                 )
             return redirect("members:contact")
 
@@ -221,13 +248,13 @@ def price_list(request: HttpRequest) -> HttpResponse:
     )
 
 
-@login_required(login_url="/admin/login/")
+@login_required
 def select_plan(request: HttpRequest, price_id: int) -> HttpResponse:
     price = get_object_or_404(PriceItem, pk=price_id, is_active=True)
 
     if request.method == "POST":
         purchased_at = timezone.now()
-        member, _ = GymMember.objects.get_or_create(
+        member, _created = GymMember.objects.get_or_create(
             user=request.user,
             defaults={
                 "name": request.user.username,
@@ -250,7 +277,8 @@ def select_plan(request: HttpRequest, price_id: int) -> HttpResponse:
         )
         messages.success(
             request,
-            f"Karnet {price.display_name} został aktywowany.",
+            _("%(plan)s został aktywowany.")
+            % {"plan": price.display_name},
         )
         return redirect("members:price_list")
 
@@ -307,7 +335,10 @@ def member_create(request: HttpRequest) -> HttpResponse:
         form = GymMemberForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, "Klubowicz został pomyślnie dodany.")
+            messages.success(
+                request,
+                _("Klubowicz został pomyślnie dodany."),
+            )
             return redirect("members:list")
     else:
         form = GymMemberForm()
@@ -317,8 +348,8 @@ def member_create(request: HttpRequest) -> HttpResponse:
         "members/member_form.html",
         {
             "form": form,
-            "page_title": "Dodaj klubowicza",
-            "button_label": "Zapisz",
+            "page_title": _("Dodaj klubowicza"),
+            "button_label": _("Zapisz"),
         },
     )
 
@@ -332,7 +363,10 @@ def member_update(request: HttpRequest, member_id: int) -> HttpResponse:
         form = GymMemberForm(request.POST, instance=member)
         if form.is_valid():
             form.save()
-            messages.success(request, "Dane klubowicza zostały pomyślnie zaktualizowane.")
+            messages.success(
+                request,
+                _("Dane klubowicza zostały pomyślnie zaktualizowane."),
+            )
             return redirect("members:list")
     else:
         form = GymMemberForm(instance=member)
@@ -342,8 +376,8 @@ def member_update(request: HttpRequest, member_id: int) -> HttpResponse:
         "members/member_form.html",
         {
             "form": form,
-            "page_title": "Edytuj klubowicza",
-            "button_label": "Zapisz zmiany",
+            "page_title": _("Edytuj klubowicza"),
+            "button_label": _("Zapisz zmiany"),
         },
     )
 
@@ -355,7 +389,10 @@ def member_delete(request: HttpRequest, member_id: int) -> HttpResponse:
 
     if request.method == "POST":
         member.delete()
-        messages.success(request, "Klubowicz został pomyślnie usunięty.")
+        messages.success(
+            request,
+            _("Klubowicz został pomyślnie usunięty."),
+        )
         return redirect("members:list")
 
     return render(

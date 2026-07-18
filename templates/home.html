@@ -2,7 +2,7 @@
 {% load static %}
 {% load i18n %}
 
-{% block title %}Strona główna{% endblock %}
+{% block title %}{% translate "Strona główna" %}{% endblock %}
 
 {% block content %}
 
@@ -12,7 +12,7 @@
 
         <div class="team-section">
             <img src="{% static 'members/images/ekipa_silowni.png' %}"
-                 alt="Ekipa siłowni">
+                 alt="{% translate 'Ekipa siłowni' %}">
 
             <div class="team-text">
                 <h1>{% translate "Witamy w naszej siłowni" %}</h1>
@@ -61,11 +61,10 @@
 
         <div class="gallery">
             <img src="{% static 'members/images/silownia_strona1.png' %}"
-                 alt="Wnętrze siłowni">
+                 alt="{% translate 'Wnętrze siłowni' %}">
         </div>
     </div>
 
 </section>
 
 {% endblock %}
-
