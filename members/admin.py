@@ -5,13 +5,13 @@ from members.models import GymMember, PriceItem, ScheduleEntry
 
 @admin.register(GymMember)
 class GymMemberAdmin(admin.ModelAdmin):
-    list_display = ("name", "surname", "membership_card", "tel_no", "user")
-    search_fields = ("name", "surname", "membership_card", "user__username")
+    list_display = ("name", "surname", "membership_card", "tel_no")
+    search_fields = ("name", "surname", "membership_card")
 
 
 @admin.register(PriceItem)
 class PriceItemAdmin(admin.ModelAdmin):
-    list_display = ("entry_type", "duration_months", "price", "payment_method", "is_active")
+    list_display = ("entry_type", "visits_per_month", "price", "payment_method")
     search_fields = ("entry_type", "price", "payment_method")
 
 

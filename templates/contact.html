@@ -1,13 +1,14 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Kontakt{% endblock %}
+{% block title %}{% translate "Kontakt" %}{% endblock %}
 
 {% block content %}
 <section class="hero">
 
     <div class="contact-box">
 
-        <h2>Kontakt</h2>
+        <h2>{% translate "Kontakt" %}</h2>
 
         <p>
             <i class="bi bi-telephone-fill"></i>
@@ -23,19 +24,20 @@
 
             <h3>
                 <i class="bi bi-clock-fill"></i>
-                Godziny otwarcia
+                {% translate "Godziny otwarcia" %}
             </h3>
 
-            <p>Poniedziałek - Piątek: 6:00 - 23:00</p>
-            <p>Sobota: 8:00 - 22:00</p>
-            <p>Niedziela: 8:00 - 20:00</p>
+            <p>{% translate "Poniedziałek-Piątek" %}: 6:00 - 23:00</p>
+            <p>{% translate "Sobota" %}: 8:00 - 22:00</p>
+            <p>{% translate "Niedziela" %}: 8:00 - 20:00</p>
 
         </div>
 
         <h3>
             <i class="bi bi-envelope-fill"></i>
-            Lub skontaktuj się z nami mailowo
+            {% translate "Lub skontaktuj się z nami mailowo" %}
         </h3>
+
 
         <form method="POST">
             {% csrf_token %}
@@ -55,7 +57,7 @@
                 {{ form.message }}
             </div>
 
-            <button type="submit">Wyślij</button>
+            <button type="submit">{% translate "Wyślij" %}</button>
         </form>
 
 

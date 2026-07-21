@@ -35,21 +35,31 @@ class Command(BaseCommand):
             raise CommandError(f"Nie znaleziono pliku: {file_path}") from exc
 
         created_count = 0
+        skipped_count = 0
 
         for row in rows[1:]:
             padded_row = row + [""] * (8 - len(row))
-            ScheduleEntry.objects.create(
-                time_range=padded_row[0],
-                monday=padded_row[1],
-                tuesday=padded_row[2],
-                wednesday=padded_row[3],
-                thursday=padded_row[4],
-                friday=padded_row[5],
-                saturday=padded_row[6],
-                sunday=padded_row[7],
-            )
+
+            entry_data = {
+                "time_range": padded_row[0],
+                "monday": padded_row[1],
+                "tuesday": padded_row[2],
+                "wednesday": padded_row[3],
+                "thursday": padded_row[4],
+                "friday": padded_row[5],
+                "saturday": padded_row[6],
+                "sunday": padded_row[7],
+            }
+
+            if ScheduleEntry.objects.filter(**entry_data).exists():
+                skipped_count += 1
+                continue
+
+            ScheduleEntry.objects.create(**entry_data)
             created_count += 1
 
         self.stdout.write(
-            self.style.SUCCESS(f"Import grafiku zakonczony. Dodano: {created_count}.")
+            self.style.SUCCESS(
+                f"Import grafiku zakonczony. Dodano: {created_count}, pominieto duplikaty: {skipped_count}."
+            )
         )

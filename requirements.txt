@@ -1,9 +1,10 @@
 # --- Glowne biblioteki projektu ---
 # Framework WWW, na ktorym dziala aplikacja Django.
-Django==6.0.4
+Django==6.0.7
 
 # Biblioteka uzywana w starszych skryptach konsolowych do tabel w terminalu.
 prettytable==3.17.0
+reportlab==5.0.0
 
 
 # --- Sugestie na pozniej ---

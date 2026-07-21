@@ -54,10 +54,12 @@ cover/
 # Translations
 *.mo
 *.pot
+!locale/**/django.mo
 
 # Django stuff:
 *.log
 local_settings.py
+.django-secret-key
 db.sqlite3
 db.sqlite3-journal
 

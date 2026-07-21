@@ -1,0 +1,21 @@
+### Memberships and payments
+P: How can I buy a membership at our club?
+O: In the demo version, you can choose a plan in the Pricing tab and go through a test payment simulation.
+P: What membership types are available?
+O: Current plans are loaded from the database and shown in the Pricing tab.
+P: Is payment in the app real?
+O: No. At this stage it is a safe placeholder that shows the intended direction of the feature.
+P: Do you accept partner cards?
+O: Yes, a separate option for sports cards or partner entries may appear in the pricing list.
+
+### Location and availability
+P: Where is the club located?
+O: Contact details and the address are visible in the Contact tab.
+P: What are the gym opening hours?
+O: Opening hours and classes are available in the Schedule tab.
+
+### Classes and organization
+P: Where can I check group classes?
+O: The Schedule tab shows classes broken down by weekdays and hours.
+P: Who manages club members?
+O: Member data is available in the panel for a logged-in administrator.

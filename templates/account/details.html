@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Moje konto" %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="content-card account-card">
+        <p class="eyebrow">{% translate "Moje konto" %}</p>
+        <h1>{% translate "Dane konta" %}</h1>
+
+        <dl class="account-details">
+            <div>
+                <dt>{% translate "Login" %}</dt>
+                <dd>{{ request.user.username }}</dd>
+            </div>
+            <div>
+                <dt>{% translate "Status konta" %}</dt>
+                <dd>
+                    {% if member.has_active_membership %}
+                        <span class="membership-status active">{% translate "Aktywny" %}</span>
+                    {% else %}
+                        <span class="membership-status inactive">{% translate "Nieaktywny" %}</span>
+                    {% endif %}
+                </dd>
+            </div>
+            <div>
+                <dt>{% translate "Numer karty" %}</dt>
+                <dd>{{ member.membership_card }}</dd>
+            </div>
+            {% if member.has_active_membership %}
+                <div>
+                    <dt>{% translate "Zakupiony karnet" %}</dt>
+                    <dd>{{ member.membership_plan.display_name }}</dd>
+                </div>
+                <div>
+                    <dt>{% translate "Ważny do" %}</dt>
+                    <dd>{{ member.membership_expires_at|date:"d.m.Y H:i" }}</dd>
+                </div>
+                <div>
+                    <dt>{% translate "Pozostały czas" %}</dt>
+                    <dd>
+                        {% blocktranslate trimmed count days=member.membership_days_remaining %}
+                            {{ days }} dzień
+                        {% plural %}
+                            {{ days }} dni
+                        {% endblocktranslate %}
+                    </dd>
+                </div>
+            {% endif %}
+        </dl>
+
+        <div class="account-edit-form">
+            <h2>{% translate "Edytuj dane" %}</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">{% translate "Zapisz dane" %}</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

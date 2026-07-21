@@ -5,70 +5,26 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zaspani Kawosze 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: pl\n"
 "Language-Team: Polish\n"
 
-# Models
-msgid "User"
-msgstr "Użytkownik"
 
-msgid "Membership card number"
-msgstr "Numer karty"
 
-msgid "Membership plan"
-msgstr "Zakupiony karnet"
 
-msgid "Purchase date"
-msgstr "Data zakupu karnetu"
 
-msgid "Expiration date"
-msgstr "Data wygaśnięcia karnetu"
 
-msgid "Entry type"
-msgstr "Rodzaj wejścia"
 
-msgid "Membership period"
-msgstr "Okres karnetu"
 
-msgid "Price"
-msgstr "Cena"
 
-msgid "Payment method"
-msgstr "Sposób płatności"
 
-msgid "Active plan"
 msgstr "Aktywny plan"
 
-msgid "1 month"
-msgstr "1 miesiąc"
 
-msgid "3 months"
-msgstr "3 miesiące"
 
-msgid "6 months"
-msgstr "6 miesięcy"
 
-msgid "Time"
-msgstr "Godzina"
 
-msgid "Monday"
-msgstr "Poniedziałek"
 
-msgid "Tuesday"
-msgstr "Wtorek"
 
-msgid "Wednesday"
-msgstr "Środa"
 
-msgid "Thursday"
-msgstr "Czwartek"
 
-msgid "Friday"
-msgstr "Piątek"
 
-msgid "Saturday"
-msgstr "Sobota"
 
-msgid "Sunday"
-msgstr "Niedziela"
