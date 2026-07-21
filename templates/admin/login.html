@@ -1,11 +1,14 @@
 {% load static %}
+{% load i18n %}
 
 <!DOCTYPE html>
+{% get_current_language as current_language %}
+<html lang="{{ current_language }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
-    <link rel="stylesheet" href="{% static 'members/css/style.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'members/css/style.css' %}?v=4">
 </head>
 <body>
     <section class="auth-page">
@@ -15,9 +18,13 @@
             <input type="hidden" name="mode" value="{% if is_register %}register{% else %}login{% endif %}">
 
             <div class="auth-heading">
+                <span class="auth-brand">{% translate "Siłownia Zaspani" %}</span>
+                <h1>{% if is_register %}{%translate "Rejestracja"%}{% else %}{%translate "Logowanie"%}{% endif %}</h1>
                 <p>
                     {% if is_register %}
+                    {%translate "Utwórz konto klubowicza."%}
                     {% else %}
+                    {%translate "Zaloguj się do swojego konta."%}
                     {% endif %}
                 </p>
             </div>
@@ -39,13 +46,17 @@
             {% endfor %}
 
             <button type="submit">
+                {% if is_register %}{%translate "Zarejestruj się"%}{% else %}{%translate "Zaloguj się"%}{% endif %}
             </button>
 
             <div class="auth-links">
                 {% if is_register %}
+                    <a href="{% url 'admin_login' %}?next={{ next }}">{%translate "masz konto? Zaloguj się"%}</a>
                 {% else %}
+                    <a href="{% url 'admin_login' %}?register=1&next={{ next }}">{%translate "zarejestruj się"%}</a>
                 {% endif %}
 
+                <a href="{% url 'members:home' %}">{%translate "powrót do strony głównej"%}</a>
             </div>
         </form>
     </section>

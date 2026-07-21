@@ -1,41 +1,52 @@
 {% extends "base.html" %}
+{% load i18n %}
+{% load i18n_urls %}
 
-{% block title %}Grafik{% endblock %}
+{% block title %}{% translate "Grafik" %}{% endblock %}
 
 {% block content %}
 <section class="hero">
+    <div class="schedule-wrapper">
+        <p class="eyebrow">{% translate "Grafik" %}</p>
+        <h1>{% translate "Zajęcia i dostępność sali" %}</h1>
 
-{% if entries %}
-    <table border="1" cellpadding="6">
-        <thead>
-            <tr>
-                <th>Godzina</th>
-                <th>Poniedzialek</th>
-                <th>Wtorek</th>
-                <th>Sroda</th>
-                <th>Czwartek</th>
-                <th>Piatek</th>
-                <th>Sobota</th>
-                <th>Niedziela</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for entry in entries %}
-                <tr>
-                    <td>{{ entry.time_range }}</td>
-                    <td>{{ entry.monday }}</td>
-                    <td>{{ entry.tuesday }}</td>
-                    <td>{{ entry.wednesday }}</td>
-                    <td>{{ entry.thursday }}</td>
-                    <td>{{ entry.friday }}</td>
-                    <td>{{ entry.saturday }}</td>
-                    <td>{{ entry.sunday }}</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-{% else %}
-    <p>Brak danych grafiku do wyswietlenia.</p>
-{% endif %}
+        {% if entries %}
+            <div class="table-card">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>{% translate "Godzina" %}</th>
+                            <th>{% translate "Poniedziałek" %}</th>
+                            <th>{% translate "Wtorek" %}</th>
+                            <th>{% translate "Środa" %}</th>
+                            <th>{% translate "Czwartek" %}</th>
+                            <th>{% translate "Piątek" %}</th>
+                            <th>{% translate "Sobota" %}</th>
+                            <th>{% translate "Niedziela" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in entries %}
+                            <tr>
+                                <td>{{ entry.time_range }}</td>
+                                <td>{{ entry.monday|translate_schedule_value }}</td>
+                                <td>{{ entry.tuesday|translate_schedule_value }}</td>
+                                <td>{{ entry.wednesday|translate_schedule_value }}</td>
+                                <td>{{ entry.thursday|translate_schedule_value }}</td>
+                                <td>{{ entry.friday|translate_schedule_value }}</td>
+                                <td>{{ entry.saturday|translate_schedule_value }}</td>
+                                <td>{{ entry.sunday|translate_schedule_value }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="content-card">
+                <p>{% translate "Brak danych grafiku do wyświetlenia." %}</p>
+                <p>{% translate "Uruchom import grafiku albo dodaj wpisy w panelu administratora." %}</p>
+            </div>
+        {% endif %}
+    </div>
 </section>
 {% endblock %}

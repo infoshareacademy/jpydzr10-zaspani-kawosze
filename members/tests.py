@@ -250,6 +250,24 @@ class WebPageTests(TestCase):
         )
         self.assertNotContains(response, "Utwórz konto klubowicza.")
 
+    def test_english_superuser_login_keeps_admin_language_prefix(self):
+        get_user_model().objects.create_superuser(
+            username="english-admin",
+            password="testpass123",
+        )
+
+        with translation.override("en"):
+            response = self.client.post(
+                reverse("admin_login"),
+                {
+                    "username": "english-admin",
+                    "password": "testpass123",
+                    "next": "/en/",
+                },
+            )
+
+        self.assertRedirects(response, "/en/admin/", fetch_redirect_response=False)
+
     def test_members_list_requires_admin_login(self):
         response = self.client.get(reverse("members:list"))
 
