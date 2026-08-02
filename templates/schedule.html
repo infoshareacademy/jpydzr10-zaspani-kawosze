@@ -29,13 +29,13 @@
                         {% for entry in entries %}
                             <tr>
                                 <td>{{ entry.time_range }}</td>
-                                <td>{{ entry.monday|translate_schedule_value }}</td>
-                                <td>{{ entry.tuesday|translate_schedule_value }}</td>
-                                <td>{{ entry.wednesday|translate_schedule_value }}</td>
-                                <td>{{ entry.thursday|translate_schedule_value }}</td>
-                                <td>{{ entry.friday|translate_schedule_value }}</td>
-                                <td>{{ entry.saturday|translate_schedule_value }}</td>
-                                <td>{{ entry.sunday|translate_schedule_value }}</td>
+                                <td>{% if entry.monday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.monday|translate_schedule_value }}</a>{% endif %}</td>
+                                <td>{% if entry.tuesday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.tuesday|translate_schedule_value }}</a>{% endif %}</td>
+                                <td>{% if entry.wednesday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.wednesday|translate_schedule_value }}</a>{% endif %}</td>
+                                <td>{% if entry.thursday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.thursday|translate_schedule_value }}</a>{% endif %}</td>
+                                <td>{% if entry.friday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.friday|translate_schedule_value }}</a>{% endif %}</td>
+                                <td>{% if entry.saturday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.saturday|translate_schedule_value }}</a>{% endif %}</td>
+                                <td>{% if entry.sunday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.sunday|translate_schedule_value }}</a>{% endif %}</td>
                             </tr>
                         {% endfor %}
                     </tbody>

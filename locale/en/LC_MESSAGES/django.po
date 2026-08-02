@@ -633,6 +633,10 @@ msgstr "Add pricing items in the admin panel or run the CSV import."
 msgid "Zajęcia i dostępność sali"
 msgstr "Classes and room availability"
 
+#: members/views.py
+msgid "Zapisy niedługo."
+msgstr "Registration coming soon."
+
 #: templates/schedule.html:46
 msgid "Brak danych grafiku do wyświetlenia."
 msgstr "No schedule data to display."

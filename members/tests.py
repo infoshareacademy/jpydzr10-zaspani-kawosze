@@ -219,6 +219,28 @@ class WebPageTests(TestCase):
 
         self.assertEqual(200, response.status_code)
         self.assertContains(response, "fitness")
+        self.assertContains(
+            response,
+            f'href="{reverse("members:schedule_registration")}"',
+        )
+
+    def test_schedule_registration_displays_coming_soon_message(self):
+        response = self.client.get(
+            reverse("members:schedule_registration"),
+            follow=True,
+        )
+
+        self.assertRedirects(response, reverse("members:schedule"))
+        self.assertContains(response, "Zapisy niedługo.")
+
+    def test_schedule_registration_message_is_translated(self):
+        with translation.override("en"):
+            response = self.client.get(
+                reverse("members:schedule_registration"),
+                follow=True,
+            )
+
+        self.assertContains(response, "Registration coming soon.")
 
     def test_faq_page_works(self):
         response = self.client.get(reverse("members:faq"))

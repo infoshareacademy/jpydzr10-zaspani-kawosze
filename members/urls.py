@@ -15,6 +15,11 @@ urlpatterns = [
     path("cennik/", views.price_list, name="price_list"),
     path("cennik/<int:price_id>/wybierz/", views.select_plan, name="select_plan"),
     path("grafik/", views.schedule, name="schedule"),
+    path(
+        "grafik/zapisy/",
+        views.schedule_registration,
+        name="schedule_registration",
+    ),
     path("members/", views.member_list, name="list"),
     path("members/add/", views.member_create, name="add"),
     path("members/<int:member_id>/edit/", views.member_update, name="edit"),

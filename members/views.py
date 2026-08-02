@@ -317,6 +317,11 @@ def schedule(request: HttpRequest) -> HttpResponse:
     )
 
 
+def schedule_registration(request: HttpRequest) -> HttpResponse:
+    messages.info(request, _("Zapisy niedługo."))
+    return redirect("members:schedule")
+
+
 @never_cache
 @superuser_required
 def member_list(request: HttpRequest) -> HttpResponse:

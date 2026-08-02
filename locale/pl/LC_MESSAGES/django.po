@@ -562,6 +562,10 @@ msgstr ""
 msgid "Zajęcia i dostępność sali"
 msgstr ""
 
+#: members/views.py
+msgid "Zapisy niedługo."
+msgstr ""
+
 #: templates/schedule.html:18
 msgid "Godzina"
 msgstr ""
