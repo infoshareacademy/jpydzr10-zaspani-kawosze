@@ -23,7 +23,7 @@ from members.forms import (
     GymMemberForm,
     MemberRegistrationForm,
 )
-from members.models import GymMember, PriceItem, ScheduleEntry
+from members.models import GymMember, PriceItem, ScheduledTraining, ScheduleEntry
 
 
 superuser_required = user_passes_test(
@@ -70,8 +70,77 @@ def account_details(request: HttpRequest) -> HttpResponse:
         {
             "member": member,
             "form": form,
+            "scheduled_trainings": member.scheduled_trainings.all(),
         },
     )
+
+
+@login_required
+@require_POST
+def add_scheduled_training(request: HttpRequest) -> HttpResponse:
+    member, _created = GymMember.objects.get_or_create(
+        user=request.user,
+        defaults={"name": request.user.username, "surname": "-", "tel_no": ""},
+    )
+    activity = request.POST.get("activity", "").strip()
+    day = request.POST.get("day", "").strip()
+    time_range = request.POST.get("time_range", "").strip()
+
+    if activity and day and time_range:
+        ScheduledTraining.objects.get_or_create(
+            member=member,
+            activity=activity,
+            day=day,
+            time_range=time_range,
+        )
+        messages.success(request, _("Trening został dodany do Twojego konta."))
+
+    return redirect("members:account")
+
+
+@login_required
+@require_POST
+def remove_scheduled_training(request: HttpRequest, training_id: int) -> HttpResponse:
+    training = get_object_or_404(
+        ScheduledTraining,
+        pk=training_id,
+        member__user=request.user,
+    )
+    training.delete()
+    messages.success(request, _("Trening został usunięty z Twojego konta."))
+    return redirect("members:account")
+
+
+@login_required
+@require_POST
+def pay_for_membership(request: HttpRequest) -> HttpResponse:
+    member = get_object_or_404(GymMember, user=request.user)
+    if member.membership_plan and member.payment_status == "unpaid":
+        member.payment_status = "paid"
+        member.save(update_fields=["payment_status"])
+        messages.success(request, _("Płatność została zrealizowana."))
+
+    return redirect("members:account")
+
+
+@login_required
+@require_POST
+def remove_membership(request: HttpRequest) -> HttpResponse:
+    member = get_object_or_404(GymMember, user=request.user)
+    member.membership_plan = None
+    member.membership_started_at = None
+    member.membership_expires_at = None
+    member.payment_status = "unpaid"
+    member.save(
+        update_fields=[
+            "membership_plan",
+            "membership_started_at",
+            "membership_expires_at",
+            "payment_status",
+        ]
+    )
+    messages.success(request, _("Karnet został usunięty z Twojego konta."))
+    return redirect("members:account")
 
 
 @login_required
@@ -264,6 +333,7 @@ def select_plan(request: HttpRequest, price_id: int) -> HttpResponse:
         )
         member.membership_plan = price
         member.membership_started_at = purchased_at
+        member.payment_status = "unpaid"
         member.membership_expires_at = _add_months(
             purchased_at,
             price.duration_months,
@@ -273,14 +343,15 @@ def select_plan(request: HttpRequest, price_id: int) -> HttpResponse:
                 "membership_plan",
                 "membership_started_at",
                 "membership_expires_at",
+                "payment_status",
             ]
         )
         messages.success(
             request,
-            _("%(plan)s został aktywowany.")
+            _("%(plan)s został dodany do konta jako nieopłacony.")
             % {"plan": price.display_name},
         )
-        return redirect("members:price_list")
+        return redirect("members:account")
 
     return render(
         request,
@@ -315,11 +386,6 @@ def schedule(request: HttpRequest) -> HttpResponse:
         "schedule.html",
         {"entries": entries},
     )
-
-
-def schedule_registration(request: HttpRequest) -> HttpResponse:
-    messages.info(request, _("Zapisy niedługo."))
-    return redirect("members:schedule")
 
 
 @never_cache

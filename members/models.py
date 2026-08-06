@@ -12,6 +12,10 @@ def generate_membership_card():
 
 
 class GymMember(models.Model):
+    PAYMENT_STATUS_CHOICES = (
+        ("unpaid", _("Nieopłacone")),
+        ("paid", _("Opłacone")),
+    )
     # To jest webowa wersja modelu członka siłowni.
     # Przenosimy tu pola z wcześniejszej klasy GymMember z wersji konsolowej.
     user = models.OneToOneField(
@@ -49,6 +53,12 @@ class GymMember(models.Model):
         _("Data wygaśnięcia karnetu"),
         null=True,
         blank=True,
+    )
+    payment_status = models.CharField(
+        _("Status płatności"),
+        max_length=10,
+        choices=PAYMENT_STATUS_CHOICES,
+        default="unpaid",
     )
 
     def __str__(self):
@@ -136,3 +146,26 @@ class ScheduleEntry(models.Model):
 
     def __str__(self):
         return self.time_range
+
+
+class ScheduledTraining(models.Model):
+    member = models.ForeignKey(
+        GymMember,
+        on_delete=models.CASCADE,
+        related_name="scheduled_trainings",
+    )
+    activity = models.CharField(max_length=100)
+    day = models.CharField(max_length=20)
+    time_range = models.CharField(max_length=50)
+
+    class Meta:
+        ordering = ["day", "time_range", "activity"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["member", "activity", "day", "time_range"],
+                name="unique_member_scheduled_training",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.activity} – {self.day}, {self.time_range}"

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% load i18n_urls %}
 
 {% block title %}{% translate "Moje konto" %}{% endblock %}
 
@@ -31,7 +32,25 @@
             {% if member.has_active_membership %}
                 <div>
                     <dt>{% translate "Zakupiony karnet" %}</dt>
-                    <dd>{{ member.membership_plan.display_name }}</dd>
+                    <dd class="membership-plan-line">
+                        {{ member.membership_plan.display_name }}
+                        <form action="{% url 'members:remove_membership' %}" method="post">
+                            {% csrf_token %}
+                            <button class="training-remove" type="submit" title="{% translate 'Usuń karnet' %}" aria-label="{% translate 'Usuń karnet' %}">&times;</button>
+                        </form>
+                    </dd>
+                </div>
+                <div>
+                    <dt>{% translate "Status płatności" %}</dt>
+                    <dd>
+                        {{ member.get_payment_status_display }}
+                        {% if member.payment_status == "unpaid" %}
+                            <form action="{% url 'members:pay_for_membership' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit">{% translate "Dokonaj płatności" %}</button>
+                            </form>
+                        {% endif %}
+                    </dd>
                 </div>
                 <div>
                     <dt>{% translate "Ważny do" %}</dt>
@@ -49,6 +68,30 @@
                 </div>
             {% endif %}
         </dl>
+
+        <div class="table-card plain-table-card">
+            <h2>{% translate "Moje zaplanowane treningi" %}</h2>
+            <table class="schedule-table">
+                <thead><tr><th>{% translate "Zajęcia" %}</th><th>{% translate "Dzień" %}</th><th>{% translate "Godzina" %}</th><th></th></tr></thead>
+                <tbody>
+                    {% for training in scheduled_trainings %}
+                        <tr>
+                            <td>{{ training.activity|translate_schedule_value }}</td>
+                            <td>{% translate training.day %}</td>
+                            <td>{{ training.time_range }}</td>
+                            <td>
+                                <form action="{% url 'members:remove_training' training.id %}" method="post">
+                                    {% csrf_token %}
+                                    <button class="training-remove" type="submit" title="{% translate 'Usuń trening' %}" aria-label="{% translate 'Usuń trening' %}">&times;</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="4">{% translate "Brak zaplanowanych treningów." %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
         <div class="account-edit-form">
             <h2>{% translate "Edytuj dane" %}</h2>

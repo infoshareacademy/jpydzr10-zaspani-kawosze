@@ -562,8 +562,70 @@ msgstr ""
 msgid "Zajęcia i dostępność sali"
 msgstr ""
 
-#: members/views.py
-msgid "Zapisy niedługo."
+#: templates/schedule.html
+msgid "Zapisy"
+msgstr ""
+
+#: templates/schedule.html
+msgid "Zapisz się na"
+msgstr ""
+
+#: templates/schedule.html
+msgid "Dodaj do mojego konta"
+msgstr ""
+
+msgid "Moje zaplanowane treningi"
+msgstr ""
+
+msgid "Zajęcia"
+msgstr ""
+
+msgid "Dzień"
+msgstr ""
+
+msgid "Brak zaplanowanych treningów."
+msgstr ""
+
+msgid "Trening został dodany do Twojego konta."
+msgstr ""
+
+msgid "Status płatności"
+msgstr ""
+
+msgid "Nieopłacone"
+msgstr ""
+
+msgid "Opłacone"
+msgstr ""
+
+msgid "Dokonaj płatności"
+msgstr ""
+
+msgid "Płatność została zrealizowana."
+msgstr ""
+
+msgid "Usuń trening"
+msgstr ""
+
+msgid "Trening został usunięty z Twojego konta."
+msgstr ""
+
+msgid "Usuń karnet"
+msgstr ""
+
+msgid "Karnet został usunięty z Twojego konta."
+msgstr ""
+
+#, python-format
+msgid "%(plan)s został dodany do konta jako nieopłacony."
+msgstr ""
+
+#: templates/schedule.html
+msgid "Zapisy są dostępne tylko dla zalogowanych użytkowników."
+msgstr ""
+
+#: templates/schedule.html
+msgid "Zamknij"
 msgstr ""
 
 #: templates/schedule.html:18

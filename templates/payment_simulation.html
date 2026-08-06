@@ -8,12 +8,6 @@
     <div class="content-card payment-card">
         <p class="eyebrow">{% translate "Symulacja płatności" %}</p>
         <h1>{% translate "Potwierdź wybór planu" %}</h1>
-        <p class="lead">
-            {% blocktranslate trimmed %}
-                To jest bezpieczna zaślepka płatności przygotowana na potrzeby projektu.
-                Nie pobieramy prawdziwych pieniędzy.
-            {% endblocktranslate %}
-        </p>
 
         <div class="summary-box">
             <p><strong>{% translate "Plan" %}:</strong> {{ price.display_name }}</p>
@@ -24,7 +18,7 @@
 
         <form method="post">
             {% csrf_token %}
-            <button type="submit">{% translate "Potwierdź płatność testową" %}</button>
+            <button type="submit">{% translate "Dodaj do mojego konta" %}</button>
         </form>
 
         <a class="secondary-link" href="{% url 'members:price_list' %}">{% translate "Wróć do cennika" %}</a>

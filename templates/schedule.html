@@ -29,13 +29,13 @@
                         {% for entry in entries %}
                             <tr>
                                 <td>{{ entry.time_range }}</td>
-                                <td>{% if entry.monday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.monday|translate_schedule_value }}</a>{% endif %}</td>
-                                <td>{% if entry.tuesday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.tuesday|translate_schedule_value }}</a>{% endif %}</td>
-                                <td>{% if entry.wednesday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.wednesday|translate_schedule_value }}</a>{% endif %}</td>
-                                <td>{% if entry.thursday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.thursday|translate_schedule_value }}</a>{% endif %}</td>
-                                <td>{% if entry.friday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.friday|translate_schedule_value }}</a>{% endif %}</td>
-                                <td>{% if entry.saturday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.saturday|translate_schedule_value }}</a>{% endif %}</td>
-                                <td>{% if entry.sunday %}<a href="{% url 'members:schedule_registration' %}">{{ entry.sunday|translate_schedule_value }}</a>{% endif %}</td>
+                                <td>{% if entry.monday %}<button class="schedule-activity" type="button" data-activity="{{ entry.monday }}" data-day="Poniedziałek" data-time="{{ entry.time_range }}">{{ entry.monday|translate_schedule_value }}</button>{% endif %}</td>
+                                <td>{% if entry.tuesday %}<button class="schedule-activity" type="button" data-activity="{{ entry.tuesday }}" data-day="Wtorek" data-time="{{ entry.time_range }}">{{ entry.tuesday|translate_schedule_value }}</button>{% endif %}</td>
+                                <td>{% if entry.wednesday %}<button class="schedule-activity" type="button" data-activity="{{ entry.wednesday }}" data-day="Środa" data-time="{{ entry.time_range }}">{{ entry.wednesday|translate_schedule_value }}</button>{% endif %}</td>
+                                <td>{% if entry.thursday %}<button class="schedule-activity" type="button" data-activity="{{ entry.thursday }}" data-day="Czwartek" data-time="{{ entry.time_range }}">{{ entry.thursday|translate_schedule_value }}</button>{% endif %}</td>
+                                <td>{% if entry.friday %}<button class="schedule-activity" type="button" data-activity="{{ entry.friday }}" data-day="Piątek" data-time="{{ entry.time_range }}">{{ entry.friday|translate_schedule_value }}</button>{% endif %}</td>
+                                <td>{% if entry.saturday %}<button class="schedule-activity" type="button" data-activity="{{ entry.saturday }}" data-day="Sobota" data-time="{{ entry.time_range }}">{{ entry.saturday|translate_schedule_value }}</button>{% endif %}</td>
+                                <td>{% if entry.sunday %}<button class="schedule-activity" type="button" data-activity="{{ entry.sunday }}" data-day="Niedziela" data-time="{{ entry.time_range }}">{{ entry.sunday|translate_schedule_value }}</button>{% endif %}</td>
                             </tr>
                         {% endfor %}
                     </tbody>
@@ -47,6 +47,26 @@
                 <p>{% translate "Uruchom import grafiku albo dodaj wpisy w panelu administratora." %}</p>
             </div>
         {% endif %}
+
+        <dialog class="schedule-dialog" id="schedule-dialog">
+            <form method="dialog">
+                <button class="schedule-dialog-close" type="submit" title="{% translate 'Zamknij' %}" aria-label="{% translate 'Zamknij' %}">&times;</button>
+            </form>
+            <h2>{% translate "Zapisy" %}</h2>
+            {% if request.user.is_authenticated %}
+                <p><span>{% translate "Zapisz się na" %}</span> – <strong id="schedule-dialog-activity"></strong></p>
+                <form action="{% url 'members:add_training' %}" method="post">
+                    {% csrf_token %}
+                    <input id="schedule-activity-input" name="activity" type="hidden">
+                    <input id="schedule-day-input" name="day" type="hidden">
+                    <input id="schedule-time-input" name="time_range" type="hidden">
+                    <button class="schedule-sign-up" type="submit">{% translate "Dodaj do mojego konta" %}</button>
+                </form>
+            {% else %}
+                <p>{% translate "Zapisy są dostępne tylko dla zalogowanych użytkowników." %}</p>
+                <span id="schedule-dialog-activity" hidden></span>
+            {% endif %}
+        </dialog>
     </div>
 </section>
 {% endblock %}

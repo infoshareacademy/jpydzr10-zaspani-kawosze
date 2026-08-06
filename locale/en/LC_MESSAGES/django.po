@@ -633,9 +633,71 @@ msgstr "Add pricing items in the admin panel or run the CSV import."
 msgid "Zajęcia i dostępność sali"
 msgstr "Classes and room availability"
 
-#: members/views.py
-msgid "Zapisy niedługo."
-msgstr "Registration coming soon."
+#: templates/schedule.html
+msgid "Zapisy"
+msgstr "Registration"
+
+#: templates/schedule.html
+msgid "Zapisz się na"
+msgstr "Sign up for"
+
+#: templates/schedule.html
+msgid "Dodaj do mojego konta"
+msgstr "Add to my account"
+
+msgid "Moje zaplanowane treningi"
+msgstr "My scheduled trainings"
+
+msgid "Zajęcia"
+msgstr "Activity"
+
+msgid "Dzień"
+msgstr "Day"
+
+msgid "Brak zaplanowanych treningów."
+msgstr "No scheduled trainings."
+
+msgid "Trening został dodany do Twojego konta."
+msgstr "The training was added to your account."
+
+msgid "Status płatności"
+msgstr "Payment status"
+
+msgid "Nieopłacone"
+msgstr "Unpaid"
+
+msgid "Opłacone"
+msgstr "Paid"
+
+msgid "Dokonaj płatności"
+msgstr "Make payment"
+
+msgid "Płatność została zrealizowana."
+msgstr "Payment completed successfully."
+
+msgid "Usuń trening"
+msgstr "Remove training"
+
+msgid "Trening został usunięty z Twojego konta."
+msgstr "The training was removed from your account."
+
+msgid "Usuń karnet"
+msgstr "Remove membership"
+
+msgid "Karnet został usunięty z Twojego konta."
+msgstr "The membership was removed from your account."
+
+#, python-format
+msgid "%(plan)s został dodany do konta jako nieopłacony."
+msgstr "%(plan)s was added to the account as unpaid."
+
+#: templates/schedule.html
+msgid "Zapisy są dostępne tylko dla zalogowanych użytkowników."
+msgstr "Sign-up is available only to logged-in users."
+
+#: templates/schedule.html
+msgid "Zamknij"
+msgstr "Close"
 
 #: templates/schedule.html:46
 msgid "Brak danych grafiku do wyświetlenia."

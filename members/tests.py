@@ -14,7 +14,7 @@ from django.utils import timezone, translation
 
 from members.management.commands.import_members import normalize_membership_card
 from members.admin import GymMemberAdmin, export_members_pdf
-from members.models import GymMember, PriceItem, ScheduleEntry
+from members.models import GymMember, PriceItem, ScheduledTraining, ScheduleEntry
 from django.contrib import admin
 from members.views import _add_months
 
@@ -140,6 +140,7 @@ class WebPageTests(TestCase):
         self.assertEqual(200, response.status_code)
         self.assertContains(response, "Symulacja płatności")
         self.assertContains(response, "120 zł")
+        self.assertContains(response, "Dodaj do mojego konta")
 
     def test_english_payment_simulation_translates_database_values(self):
         user = get_user_model().objects.create_user(
@@ -167,12 +168,13 @@ class WebPageTests(TestCase):
 
         self.assertEqual(200, response.status_code)
         self.assertContains(response, "Payment simulation")
+        self.assertContains(response, "Add to my account")
         self.assertContains(response, "3 months")
         self.assertContains(response, "card/BLIK")
         self.assertNotContains(response, "3 miesiące")
         self.assertNotContains(response, "karta/blik")
 
-    def test_payment_simulation_post_returns_to_price_list(self):
+    def test_payment_simulation_adds_plan_and_returns_to_account(self):
         user = get_user_model().objects.create_user(
             username="buyer",
             password="testpass123",
@@ -200,10 +202,14 @@ class WebPageTests(TestCase):
         self.assertEqual(200, response.status_code)
         self.assertContains(
             response,
-            "Karnet na 3 miesiące został aktywowany.",
+            "Karnet na 3 miesiące został dodany do konta jako nieopłacony.",
         )
         self.assertContains(response, "Aktywny do")
+        self.assertContains(response, "Dane konta")
+        self.assertContains(response, "Status płatności")
+        self.assertContains(response, "Nieopłacone")
         self.assertEqual(price, member.membership_plan)
+        self.assertEqual("unpaid", member.payment_status)
         self.assertTrue(member.has_active_membership)
         self.assertIsNotNone(member.membership_started_at)
         self.assertIsNotNone(member.membership_expires_at)
@@ -219,28 +225,46 @@ class WebPageTests(TestCase):
 
         self.assertEqual(200, response.status_code)
         self.assertContains(response, "fitness")
+        self.assertContains(response, 'class="schedule-activity"')
+        self.assertContains(response, 'id="schedule-dialog"')
+        self.assertContains(response, 'class="schedule-dialog-close"')
+        self.assertContains(response, '&times;', html=True)
         self.assertContains(
             response,
-            f'href="{reverse("members:schedule_registration")}"',
+            "Zapisy są dostępne tylko dla zalogowanych użytkowników.",
         )
 
-    def test_schedule_registration_displays_coming_soon_message(self):
-        response = self.client.get(
-            reverse("members:schedule_registration"),
-            follow=True,
+    def test_logged_in_user_can_open_schedule_sign_up_dialog(self):
+        user = get_user_model().objects.create_user(
+            username="schedule-user",
+            password="testpass123",
+        )
+        ScheduleEntry.objects.create(time_range="10.00 - 11.00", monday="fitness")
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("members:schedule"))
+
+        self.assertContains(response, 'class="schedule-activity"')
+        self.assertContains(response, 'id="schedule-dialog"')
+        self.assertContains(response, "Zapisz się na")
+        self.assertContains(response, "Dodaj do mojego konta")
+        self.assertContains(
+            response,
+            f'action="{reverse("members:add_training")}"',
         )
 
-        self.assertRedirects(response, reverse("members:schedule"))
-        self.assertContains(response, "Zapisy niedługo.")
+    def test_schedule_sign_up_dialog_is_translated(self):
+        user = get_user_model().objects.create_user(
+            username="english-schedule-user",
+            password="testpass123",
+        )
+        self.client.force_login(user)
 
-    def test_schedule_registration_message_is_translated(self):
         with translation.override("en"):
-            response = self.client.get(
-                reverse("members:schedule_registration"),
-                follow=True,
-            )
+            response = self.client.get(reverse("members:schedule"))
 
-        self.assertContains(response, "Registration coming soon.")
+        self.assertContains(response, "Sign up for")
+        self.assertContains(response, "Add to my account")
 
     def test_faq_page_works(self):
         response = self.client.get(reverse("members:faq"))
@@ -391,6 +415,99 @@ class AccountPanelTests(TestCase):
         self.assertContains(response, "Jan")
         self.assertContains(response, "Kowalski")
         self.assertContains(response, "A1B2C3")
+        self.assertContains(response, "Moje zaplanowane treningi")
+        self.assertContains(response, "Brak zaplanowanych treningów.")
+
+    def test_training_can_be_added_to_account(self):
+        self.client.force_login(self.user)
+
+        response = self.client.post(
+            reverse("members:add_training"),
+            {"activity": "fitness", "day": "Poniedziałek", "time_range": "10.00 - 11.00"},
+            follow=True,
+        )
+
+        self.assertEqual(1, ScheduledTraining.objects.filter(member=self.member).count())
+        self.assertContains(response, "Moje zaplanowane treningi")
+        self.assertContains(response, "fitness")
+        self.assertContains(response, "Poniedziałek")
+        self.assertContains(response, "10.00 - 11.00")
+
+    def test_training_can_be_removed_from_account(self):
+        training = ScheduledTraining.objects.create(
+            member=self.member,
+            activity="fitness",
+            day="Poniedziałek",
+            time_range="10.00 - 11.00",
+        )
+        self.client.force_login(self.user)
+
+        account_response = self.client.get(reverse("members:account"))
+        self.assertContains(account_response, "Usuń trening")
+
+        response = self.client.post(
+            reverse("members:remove_training", args=[training.id]),
+            follow=True,
+        )
+
+        self.assertFalse(ScheduledTraining.objects.filter(pk=training.id).exists())
+        self.assertContains(response, "Trening został usunięty z Twojego konta.")
+        self.assertContains(response, "Brak zaplanowanych treningów.")
+
+    def test_unpaid_membership_can_be_paid_from_account(self):
+        price = PriceItem.objects.create(
+            entry_type="karnet",
+            duration_months=1,
+            price="50",
+            payment_method="blik",
+        )
+        self.member.membership_plan = price
+        self.member.membership_started_at = timezone.now()
+        self.member.membership_expires_at = _add_months(timezone.now(), 1)
+        self.member.payment_status = "unpaid"
+        self.member.save()
+        self.client.force_login(self.user)
+
+        account_response = self.client.get(reverse("members:account"))
+        self.assertContains(account_response, "Dokonaj płatności")
+
+        response = self.client.post(
+            reverse("members:pay_for_membership"),
+            follow=True,
+        )
+
+        self.member.refresh_from_db()
+        self.assertEqual("paid", self.member.payment_status)
+        self.assertContains(response, "Płatność została zrealizowana.")
+        self.assertContains(response, "Opłacone")
+        self.assertNotContains(response, "Dokonaj płatności")
+
+    def test_membership_can_be_removed_from_account(self):
+        price = PriceItem.objects.create(
+            entry_type="karnet",
+            duration_months=1,
+            price="50",
+            payment_method="blik",
+        )
+        self.member.membership_plan = price
+        self.member.membership_started_at = timezone.now()
+        self.member.membership_expires_at = _add_months(timezone.now(), 1)
+        self.member.save()
+        self.client.force_login(self.user)
+
+        account_response = self.client.get(reverse("members:account"))
+        self.assertContains(account_response, "Usuń karnet")
+
+        response = self.client.post(
+            reverse("members:remove_membership"),
+            follow=True,
+        )
+
+        self.member.refresh_from_db()
+        self.assertIsNone(self.member.membership_plan)
+        self.assertIsNone(self.member.membership_started_at)
+        self.assertIsNone(self.member.membership_expires_at)
+        self.assertContains(response, "Karnet został usunięty z Twojego konta.")
 
     def test_english_account_page_is_translated(self):
         self.client.force_login(self.user)
