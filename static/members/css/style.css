@@ -1035,12 +1035,16 @@ nav a:hover {
 
 .account-edit-form {
     margin-top: 30px;
-    padding-top: 26px;
-    border-top: 1px solid rgba(255,255,255,0.12);
+    padding: 26px;
+    border: 1px solid rgba(245,193,108,0.24);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(77,47,28,0.72), rgba(31,20,14,0.86));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 32px rgba(0,0,0,0.22);
 }
 
 .account-edit-form h2 {
     margin-bottom: 20px;
+    color: #f5c16c;
 }
 
 .account-edit-form form p {
@@ -1050,25 +1054,171 @@ nav a:hover {
 .account-edit-form label {
     display: block;
     margin-bottom: 7px;
+    color: #f8ead8;
     font-weight: bold;
 }
 
-.account-edit-form input {
+.account-edit-form input,
+.account-edit-form select {
     width: 100%;
-    padding: 12px;
-    border: 0;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid #b98245;
     border-radius: 10px;
+    outline: none;
+    color: #382216;
+    background-color: #fff8ec;
+    box-shadow: inset 0 2px 5px rgba(72,42,23,0.1);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.account-edit-form select {
+    appearance: none;
+    accent-color: #c98b39;
+    color-scheme: dark;
+    padding-right: 42px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #704521 50%),
+        linear-gradient(135deg, #704521 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) 19px,
+        calc(100% - 14px) 19px;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.account-edit-form select option {
+    color: #f8ead8;
+    background-color: #3a2418;
+}
+
+.account-edit-form select option:checked {
+    color: #fffaf2;
+    background: linear-gradient(#9b602d, #9b602d);
+}
+
+.account-edit-form select option:hover,
+.account-edit-form select option:focus {
+    color: #2b190f;
+    background: linear-gradient(#f5c16c, #f5c16c);
+}
+
+.account-edit-form .native-coffee-select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.coffee-select {
+    position: relative;
+}
+
+.account-edit-form .coffee-select-trigger {
+    position: relative;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 42px 12px 14px;
+    border: 1px solid #b98245;
+    border-radius: 10px;
+    color: #382216;
+    background: #fff8ec;
+    box-shadow: inset 0 2px 5px rgba(72,42,23,0.1);
+    font: inherit;
+    font-weight: normal;
+    text-align: left;
+}
+
+.account-edit-form .coffee-select-trigger::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #704521;
+    border-bottom: 2px solid #704521;
+    transform: rotate(45deg);
+}
+
+.coffee-select-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    padding: 6px;
+    overflow: hidden;
+    border: 1px solid #b98245;
+    border-radius: 10px;
+    background: #3a2418;
+    box-shadow: 0 12px 28px rgba(20,11,6,0.45);
+}
+
+.coffee-select-menu[hidden] {
+    display: none;
+}
+
+.account-edit-form .coffee-select-option {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 7px;
+    color: #f8ead8;
+    background: transparent;
+    box-shadow: none;
+    font: inherit;
+    font-weight: normal;
+    text-align: left;
+    transform: none;
+}
+
+.account-edit-form .coffee-select-option:hover,
+.account-edit-form .coffee-select-option:focus-visible {
+    color: #2b190f;
+    background: #f5c16c;
+    box-shadow: none;
+    filter: none;
+    transform: none;
+    outline: none;
+}
+
+.account-edit-form .coffee-select-option.selected {
+    color: #fffaf2;
+    background: #9b602d;
+}
+
+.account-edit-form input:focus,
+.account-edit-form select:focus {
+    border-color: #f5c16c;
+    background-color: #fffdf7;
+    box-shadow: 0 0 0 3px rgba(245,193,108,0.22), inset 0 2px 5px rgba(72,42,23,0.08);
 }
 
 .account-edit-form button {
     width: 100%;
     padding: 14px;
-    border: 0;
+    border: 1px solid #e0a653;
     border-radius: 10px;
-    color: white;
-    background: #c58b3a;
+    color: #fffaf2;
+    background: linear-gradient(135deg, #c98b39, #8c5428);
+    box-shadow: 0 6px 16px rgba(35,20,12,0.28);
     font-weight: bold;
     cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.account-edit-form button:hover,
+.account-edit-form button:focus-visible {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(35,20,12,0.36);
 }
 
 .account-action {

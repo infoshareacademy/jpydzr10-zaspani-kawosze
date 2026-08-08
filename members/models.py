@@ -16,6 +16,12 @@ class GymMember(models.Model):
         ("unpaid", _("Nieopłacone")),
         ("paid", _("Opłacone")),
     )
+    NOTIFICATION_METHOD_CHOICES = (
+        ("none", _("Nie, dziękuję")),
+        ("email", _("E-mail")),
+        ("phone", _("Telefon")),
+        ("both", _("E-mail i telefon")),
+    )
     # To jest webowa wersja modelu członka siłowni.
     # Przenosimy tu pola z wcześniejszej klasy GymMember z wersji konsolowej.
     user = models.OneToOneField(
@@ -59,6 +65,12 @@ class GymMember(models.Model):
         max_length=10,
         choices=PAYMENT_STATUS_CHOICES,
         default="unpaid",
+    )
+    notification_method = models.CharField(
+        _("Czy chcesz otrzymywać informacje o zajęciach, płatnościach i odnowieniach?"),
+        max_length=10,
+        choices=NOTIFICATION_METHOD_CHOICES,
+        default="none",
     )
 
     def __str__(self):

@@ -56,6 +56,22 @@ msgstr "Last name"
 msgid "Numer telefonu"
 msgstr "Phone number"
 
+#: members/models.py members/forms.py
+msgid "Czy chcesz otrzymywać informacje o zajęciach, płatnościach i odnowieniach?"
+msgstr "Would you like to receive updates about activities, payments, and renewals?"
+
+#: members/models.py
+msgid "Nie, dziękuję"
+msgstr "No, thank you"
+
+#: members/models.py
+msgid "E-mail"
+msgstr "Email"
+
+#: members/models.py
+msgid "E-mail i telefon"
+msgstr "Email and telephone"
+
 #: members/forms.py:31
 msgid "Imię i nazwisko"
 msgstr "Full name"

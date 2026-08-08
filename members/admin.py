@@ -36,9 +36,10 @@ class GymMemberAdmin(admin.ModelAdmin):
         "user",
         "membership_plan",
         "membership_expires_at",
+        "notification_method",
     )
     search_fields = ("name", "surname", "membership_card", "user__username")
-    list_filter = ("membership_plan",)
+    list_filter = ("membership_plan", "notification_method")
     actions = (export_members_pdf,)
 
 

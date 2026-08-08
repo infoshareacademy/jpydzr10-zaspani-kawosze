@@ -570,6 +570,7 @@ class AccountPanelTests(TestCase):
                 "name": "Anna",
                 "surname": "Nowak",
                 "tel_no": "987654321",
+                "notification_method": "both",
                 "membership_card": "FFFFFF",
             },
             follow=True,
@@ -580,7 +581,19 @@ class AccountPanelTests(TestCase):
         self.assertEqual("Anna", self.member.name)
         self.assertEqual("Nowak", self.member.surname)
         self.assertEqual("987654321", self.member.tel_no)
+        self.assertEqual("both", self.member.notification_method)
         self.assertEqual(original_card, self.member.membership_card)
+
+    def test_account_asks_for_notification_preference(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(reverse("members:account"))
+
+        self.assertContains(
+            response,
+            "Czy chcesz otrzymywać informacje o zajęciach, płatnościach i odnowieniach?",
+        )
+        self.assertContains(response, "E-mail i telefon")
 
     def test_active_membership_is_shown_in_menu_and_account(self):
         plan = PriceItem.objects.create(

@@ -19,11 +19,15 @@ class GymMemberForm(forms.ModelForm):
 class AccountDetailsForm(forms.ModelForm):
     class Meta:
         model = GymMember
-        fields = ["name", "surname", "tel_no"]
+        fields = ["name", "surname", "tel_no", "notification_method"]
         labels = {
             "name": _("Imię"),
             "surname": _("Nazwisko"),
             "tel_no": _("Numer telefonu"),
+            "notification_method": _(
+                "Czy chcesz otrzymywać informacje o zajęciach, płatnościach "
+                "i odnowieniach?"
+            ),
         }
 
 
